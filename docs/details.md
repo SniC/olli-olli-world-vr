@@ -30,9 +30,10 @@ The VR controllers are laid out as a gamepad. Quest, Rift, Pico and Vive Focus c
 - **Screen in the wrong place:** recenter with F8, or hold L3 + R3.
 - **Too much or too little depth:** lower or raise `DepthStrength`. If the fish-tank effect feels uncomfortable, set `HeadCoupled` to 0.
 - **Screenshots for bug reports:** create an empty file `BepInEx\OlliVR_capture.trigger`. The mod saves `BepInEx\OlliVR_capture_Stereo.png` within a second, plus views of the room (`OlliVR_capture_Room*.png`).
+- **You already use BepInEx in this game:** the release zip includes an unmodified BepInEx 6.0.0-be.793 (IL2CPP, win-x64). Extracting it replaces your BepInEx core files with that version. Your other plugins and settings stay.
 
 ## Building from source
-1. Install the release zip above and run the game once, so BepInEx generates its interop assemblies.
+1. Install the [release zip](../../../releases) and run the game once, so BepInEx generates its interop assemblies.
 2. Install the [.NET SDK](https://dotnet.microsoft.com/download) (6.0 or newer), clone this repo and build it:
    ```powershell
    dotnet build -c Release -p:GameDir="C:\Program Files (x86)\Steam\steamapps\common\OlliOlli World"

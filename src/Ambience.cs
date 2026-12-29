@@ -138,8 +138,19 @@ namespace OlliVR
         /// </summary>
         public void UpdateHands(ScreenOverlays screen, Vector3 eyeL, Vector3 eyeR)
         {
-            hands.Update(ready && Plugin.Cfg.ShowControllers.Value);
-            hands.CutOut(room, screen, eyeL, eyeR);
+            if (handsFailed) return;
+            try
+            {
+                hands.Update(ready && Plugin.Cfg.ShowControllers.Value);
+                hands.CutOut(room, screen, eyeL, eyeR);
+            }
+            catch (System.Exception e)
+            {
+                // The picture matters more than the controllers.
+                handsFailed = true;
+                hands.Update(false);
+                Plugin.L.LogWarning("Controllers in the room stopped: " + e);
+            }
         }
 
         /// <summary>Renders both eyes of the room for the given head pose and screen placement.</summary>
@@ -170,6 +181,7 @@ namespace OlliVR
             msaaR.ResolveAntiAliasedSurface(Right);
         }
 
+        bool handsFailed;
         Matrix4x4 frame = Matrix4x4.identity;
         Quaternion frameRot = Quaternion.identity;
         Vector3 screenCentre;

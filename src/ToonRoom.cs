@@ -46,7 +46,13 @@ namespace OlliVR
                 if (!System.IO.File.Exists(path)) { Plugin.L.LogInfo("Toon room: bundle not found."); return false; }
                 var bundle = AssetBundle.LoadFromFile(path);
                 if (bundle == null) { Plugin.L.LogWarning("Toon room: bundle failed to load."); return false; }
-                T Get<T>(string name) where T : Object => bundle.LoadAsset(name, Il2CppType.Of<T>())?.TryCast<T>();
+                // Kept: the game clears unused assets when a level loads, and it does not see that this mod uses these.
+                T Get<T>(string name) where T : Object
+                {
+                    var asset = bundle.LoadAsset(name, Il2CppType.Of<T>())?.TryCast<T>();
+                    if (asset != null) asset.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+                    return asset;
+                }
                 var shader = Get<Shader>("Assets/Shaders/ToonRoom.shader");
                 if (shader == null || !shader.isSupported) { Plugin.L.LogWarning("Toon room: shader missing or unsupported."); return false; }
                 var json = Get<TextAsset>("toon_room");

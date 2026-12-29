@@ -6,14 +6,13 @@ Play **OlliOlli World** in VR, on a big 3D screen in a skater's beach shack. Lea
 
 <p align="center"><img src="docs/shack.jpg" alt="The beach shack: the game on a TV between a cactus with a helmet and a loudspeaker with a face"></p>
 
-## New
-Not in the v0.1.0 download yet, only when you [build it yourself](docs/details.md#building-from-source):
+## New in v0.2.0
 - A cartoon beach shack around the screen, in the style of the game
 - Play with your VR controllers
 - See them in your hands as cartoons, with moving sticks and buttons (Steam Frame, Quest, Index, Vive, Pico, PlayStation VR2 and more)
 
 ## Install
-You need the game on Steam (Windows), SteamVR, a headset and a gamepad.
+You need the game on Steam (Windows), SteamVR, a headset, and a gamepad or VR controllers.
 
 1. Download the zip from [Releases](../../releases).
 2. Extract it into the game folder, next to `OlliOlli World.exe`.

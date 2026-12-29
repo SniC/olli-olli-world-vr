@@ -225,26 +225,32 @@ namespace OlliVR
             var prev = RenderTexture.active;
             RenderTexture.active = screen.StereoTexture;
             GL.PushMatrix();
-            for (int e = 0; e < 2; e++)
+            try
             {
-                var eye = e == 0 ? eyeL : eyeR;
-                float d = -eye.z;
-                if (d < 0.1f) continue;   // the head is at or behind the screen
-                // The screen's edges, seen from this eye, are the edges of its half of the picture.
-                const float Near = 0.03f;
-                float k = Near / d;
-                var proj = Matrix4x4.Frustum((-hw - eye.x) * k, (hw - eye.x) * k, (-hh - eye.y) * k, (hh - eye.y) * k, Near, d);
-                var view = Matrix4x4.Scale(new Vector3(1f, 1f, -1f)) * Matrix4x4.Translate(-eye) * toScreen;
-                GL.Viewport(new Rect(e * screen.EyeWidth, 0, screen.EyeWidth, screen.EyeHeight));
-                GL.LoadProjectionMatrix(proj);
-                GL.modelview = view;
-                foreach (var h in hands)
-                    if (h.Visible)
-                        for (int i = 0; i < h.Parts.Length; i++)
-                            if (room.Held.TryGetValue(h.Parts[i].Mesh, out var part)) room.CutHeld(part, view, h.World[i]);
+                for (int e = 0; e < 2; e++)
+                {
+                    var eye = e == 0 ? eyeL : eyeR;
+                    float d = -eye.z;
+                    if (d < 0.1f) continue;   // the head is at or behind the screen
+                    // The screen's edges, seen from this eye, are the edges of its half of the picture.
+                    const float Near = 0.03f;
+                    float k = Near / d;
+                    var proj = Matrix4x4.Frustum((-hw - eye.x) * k, (hw - eye.x) * k, (-hh - eye.y) * k, (hh - eye.y) * k, Near, d);
+                    var view = Matrix4x4.Scale(new Vector3(1f, 1f, -1f)) * Matrix4x4.Translate(-eye) * toScreen;
+                    GL.Viewport(new Rect(e * screen.EyeWidth, 0, screen.EyeWidth, screen.EyeHeight));
+                    GL.LoadProjectionMatrix(proj);
+                    GL.modelview = view;
+                    foreach (var h in hands)
+                        if (h.Visible)
+                            for (int i = 0; i < h.Parts.Length; i++)
+                                if (room.Held.TryGetValue(h.Parts[i].Mesh, out var part)) room.CutHeld(part, view, h.World[i]);
+                }
             }
-            GL.PopMatrix();
-            RenderTexture.active = prev;
+            finally
+            {
+                GL.PopMatrix();
+                RenderTexture.active = prev;
+            }
         }
     }
 }
