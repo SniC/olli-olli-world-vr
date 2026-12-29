@@ -72,7 +72,7 @@ namespace OlliVR
             ShowControllers = f.Bind("General", "ShowControllers", true,
                 "Show your VR controllers in the beach shack, with moving sticks, buttons and triggers.");
             ControllerModel = f.Bind("General", "ControllerModel", "auto",
-                "Which controllers to show: 'auto' for the ones you hold, or frame, quest3 (also 3S), quest2, questpro, rifts (also the first Quest), rift, index, vive, pico4, pico4ultra, focus3.");
+                "Which controllers to show: 'auto' for the ones you hold, or frame, quest3 (also 3S), quest2, questpro, rifts (also the first Quest), rift, index, vive, pico4, pico4ultra, focus3, psvr2, cosmos.");
             RecenterKey = f.Bind("Screen", "RecenterKey", "F8",
                 "Keyboard key (UnityEngine.InputSystem.Key name) that puts the screen straight in front of you. " +
                 "Holding L3+R3 for 1s on a gamepad does the same.");

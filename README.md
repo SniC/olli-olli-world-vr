@@ -10,7 +10,7 @@ A BepInEx 6 (IL2CPP) mod that puts **OlliOlli World** on a big stereoscopic 3D v
 - **Steady depth.** Your skater always sits on the screen surface, so the 3D stays comfortable at speed.
 - **A big screen in front of you.** Recenter any time with L3 + R3. Size, distance and depth strength are adjustable.
 - **A beach shack to play in.** The screen is a TV in a skater's shack in the look of the game: ink outlines, flat colours, props with faces, and the game's own decks, helmet and posters on the walls. The TV lights the wall behind it and the room in the colours of the game.
-- **Your VR controllers, as cartoons.** They work as a gamepad, and you see them in your hands with moving sticks, buttons and triggers. There are models for the Steam Frame, Quest 3/3S, Quest 2, Quest Pro, Quest 1 / Rift S, Rift, Valve Index, HTC Vive, Pico 4, Pico 4 Ultra and Vive Focus 3 / XR Elite controllers.
+- **Your VR controllers, as cartoons.** They work as a gamepad, and you see them in your hands with moving sticks, buttons and triggers. There are models for the Steam Frame, Quest 3/3S, Quest 2, Quest Pro, Quest 1 / Rift S, Rift, Valve Index, HTC Vive, Pico 4, Pico 4 Ultra, Vive Focus 3 / XR Elite, PlayStation VR2 and Vive Cosmos controllers.
 
 <p align="center"><img src="docs/side-by-side.jpg" alt="Side-by-side stereo image as sent to the headset"><br><sub>The side-by-side image the headset receives (left eye, right eye).</sub></p>
 
@@ -37,7 +37,7 @@ The zip includes an unmodified [BepInEx](https://github.com/BepInEx/BepInEx) 6.0
    The build compiles against the game's BepInEx interop assemblies. It copies `OlliVR.dll` and `openvr_api.dll` (from your SteamVR install) into `BepInEx\plugins\OlliVR\`. If SteamVR is not in the default Steam library, add `-p:SteamVRDir="<path to SteamVR>"`. Add `-p:Deploy=false` to build without copying, for example while the game is running.
 
 ## Usage
-- **VR controllers:** they are laid out as a gamepad. Quest, Rift, Pico and Vive Focus controllers have no free menu button: hold the left stick in for start (pause) and the right stick for select. On the HTC Vive the left trackpad is the left stick, and the right one is A, B, X and Y (press it at the bottom, right, left or top).
+- **VR controllers:** they are laid out as a gamepad. Quest, Rift, Pico and Vive Focus controllers have no free menu button: hold the left stick in for start (pause) and the right stick for select. On the PlayStation VR2 controllers those are Options and Create; on the Vive Cosmos ones the menu button on the left controller, and holding the right stick in. On the HTC Vive the left trackpad is the left stick, and the right one is A, B, X and Y (press it at the bottom, right, left or top).
 - The screen appears about 2 m in front of you. It recenters when you put the headset on.
 - **Recenter:** press **F8**, or hold **L3 + R3** on the gamepad for one second.
 - Lean in, sideways or up and down to look around inside the screen.

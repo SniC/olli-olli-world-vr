@@ -27,7 +27,7 @@ namespace OlliVR
         static readonly ulong[] buttons = new ulong[ButtonNames.Length];
         static ulong set, moveL, moveR, trigL, trigR;
         static bool ready, failed;
-        static Pad last;
+        static Pad last, now;
         static InputDevice device;
         static byte* ev;
         static int stateAt, eventSize;
@@ -64,6 +64,17 @@ namespace OlliVR
             return OpenVR.Input.GetAnalogActionData(h, ref d, AnalogSize, 0) == EVRInputError.None && d.bActive ? new Vector2(d.x, d.y) : Vector2.zero;
         }
 
+        /// <summary>How far a control is pressed, 0 to 1, by its action's name; for stick_left and stick_right also where the stick is.</summary>
+        public static float Control(string name, out Vector2 stick)
+        {
+            stick = name == "stick_left" ? new Vector2(now.Lx, now.Ly) : name == "stick_right" ? new Vector2(now.Rx, now.Ry) : Vector2.zero;
+            if (name == "trigger_left") return now.Lt;
+            if (name == "trigger_right") return now.Rt;
+            foreach (var (n, bit) in ButtonNames)
+                if (n == name) return (now.Buttons >> bit) & 1u;
+            return 0f;
+        }
+
         /// <summary>Once per frame, after SteamVR's events were polled.</summary>
         public static void Update()
         {
@@ -82,6 +93,7 @@ namespace OlliVR
                 }
                 var l = Axis(moveL); var r = Axis(moveR);
                 p.Lx = l.x; p.Ly = l.y; p.Rx = r.x; p.Ry = r.y; p.Lt = Axis(trigL).x; p.Rt = Axis(trigR).x;
+                now = p;
                 bool Moved(float a, float b) => Math.Abs(a - b) > 0.004f || (a == 0f && b != 0f);
                 if (p.Buttons == last.Buttons && !Moved(p.Lx, last.Lx) && !Moved(p.Ly, last.Ly) && !Moved(p.Rx, last.Rx) && !Moved(p.Ry, last.Ry)
                     && !Moved(p.Lt, last.Lt) && !Moved(p.Rt, last.Rt)) return;

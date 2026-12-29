@@ -81,6 +81,8 @@ The room is a skater's beach shack in the look of the game. Everything is genera
 - `blender/controllers.py` models the VR controllers (about 40 s, renders in `blender/renders/ctl_*.png`; with names, such as
   `-- quest3 index`, only those). Positions come from `blender/controllers.json`, which `blender/measure_controllers.py` measures
   from the controllers SteamVR knows on this PC (numbers only; the shapes are our own). To add one: measure it, add a line to `SPECS`.
+  The PlayStation VR2 and Vive Cosmos ones are in `controllers_extra.py` instead: SteamVR has no model of them to measure, so their positions come
+  from photos and published data (sources in the file) and their parts move by what is pressed on the virtual gamepad.
   Each moving part is its own mesh. `ctl.json` in the bundle tells `src/ToonHands.cs` which model belongs to which controller and how
   its parts follow SteamVR. Pressed buttons must stay visible: `controllers.py` presses every part and warns when one sinks in.
   After a change: `controllers.py`, then `bake-toon.sh --unity-only`.

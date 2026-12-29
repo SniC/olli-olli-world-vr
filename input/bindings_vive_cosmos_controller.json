@@ -23,9 +23,6 @@
      "inputs": {
       "position": {
        "output": "/actions/pad/in/move_right"
-      },
-      "click": {
-       "output": "/actions/pad/in/stick_right"
       }
      },
      "mode": "joystick",
@@ -109,26 +106,56 @@
     {
      "inputs": {
       "click": {
-       "output": "/actions/pad/in/start"
-      }
-     },
-     "mode": "button",
-     "path": "/user/hand/right/input/application_menu"
-    },
-    {
-     "inputs": {
-      "click": {
+       "output": "/actions/pad/in/stick_right"
+      },
+      "long": {
        "output": "/actions/pad/in/select"
       }
      },
      "mode": "button",
+     "path": "/user/hand/right/input/joystick"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/start"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/left/input/menu"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/start"
+      }
+     },
+     "mode": "button",
      "path": "/user/hand/left/input/application_menu"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/bumper_left"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/left/input/bumper"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/bumper_right"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/right/input/bumper"
     }
    ]
   }
  },
  "controller_type": "vive_cosmos_controller",
- "description": "The VR controllers as a gamepad.",
+ "description": "The VR controllers as a gamepad. Hold the right stick in for select.",
  "name": "OlliVR gamepad",
  "options": {},
  "simulated_actions": []

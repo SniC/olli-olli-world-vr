@@ -123,6 +123,72 @@
      },
      "mode": "button",
      "path": "/user/hand/left/input/create"
+    },
+    {
+     "inputs": {
+      "position": {
+       "output": "/actions/pad/in/move_left"
+      },
+      "click": {
+       "output": "/actions/pad/in/stick_left"
+      }
+     },
+     "mode": "joystick",
+     "parameters": {
+      "deadzone_pct": "5"
+     },
+     "path": "/user/hand/left/input/left_stick"
+    },
+    {
+     "inputs": {
+      "pull": {
+       "output": "/actions/pad/in/trigger_left"
+      }
+     },
+     "mode": "trigger",
+     "path": "/user/hand/left/input/l2"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/bumper_left"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/left/input/l1"
+    },
+    {
+     "inputs": {
+      "position": {
+       "output": "/actions/pad/in/move_right"
+      },
+      "click": {
+       "output": "/actions/pad/in/stick_right"
+      }
+     },
+     "mode": "joystick",
+     "parameters": {
+      "deadzone_pct": "5"
+     },
+     "path": "/user/hand/right/input/right_stick"
+    },
+    {
+     "inputs": {
+      "pull": {
+       "output": "/actions/pad/in/trigger_right"
+      }
+     },
+     "mode": "trigger",
+     "path": "/user/hand/right/input/r2"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/bumper_right"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/right/input/r1"
     }
    ]
   }

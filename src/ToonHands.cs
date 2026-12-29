@@ -27,6 +27,12 @@ namespace OlliVR
             /// <summary>Or a press of our own, for as far as the real one is pressed: from its rest position by Full metres, or by Angle degrees.</summary>
             public Vector3 Rest, Move;
             public float Full, Angle;
+            /// <summary>
+            /// Or, for controllers whose parts SteamVR could not tell us about: by this control of the virtual gamepad. A stick tilts
+            /// Angle degrees about Pivot (Normal is up, Ahead is away from you), a trigger turns about Axis, a button goes by Move.
+            /// </summary>
+            public string Input;
+            public Vector3 Pivot, Normal, Ahead, Axis;
         }
 
         sealed class Model
@@ -34,6 +40,8 @@ namespace OlliVR
             public string Name;
             /// <summary>What the SteamVR render models of these controllers have in their names.</summary>
             public string[] Matches;
+            /// <summary>SteamVR's controller types, for when a driver shows another controller's model.</summary>
+            public string[] Types;
             /// <summary>SteamVR's render model for each hand, to ask where the parts are.</summary>
             public string[] Render;
             public Part[][] Parts;
@@ -55,7 +63,7 @@ namespace OlliVR
             }
             foreach (var c in doc.RootElement.GetProperty("controllers").EnumerateArray())
             {
-                var m = new Model { Name = c.GetProperty("name").GetString(), Matches = Strings(c.GetProperty("models")), Render = Strings(c.GetProperty("render")), Parts = new Part[2][] };
+                var m = new Model { Name = c.GetProperty("name").GetString(), Matches = Strings(c.GetProperty("models")), Types = Strings(c.GetProperty("types")), Render = Strings(c.GetProperty("render")), Parts = new Part[2][] };
                 for (int h = 0; h < 2; h++)
                 {
                     var prefix = m.Name + "_" + Sides[h] + "_";
@@ -69,6 +77,11 @@ namespace OlliVR
                         if (p.TryGetProperty("full", out var u)) part.Full = u.GetSingle();
                         if (p.TryGetProperty("angle", out var a)) part.Angle = a.GetSingle();
                         if (p.TryGetProperty("move", out var v)) part.Move = V(v);
+                        if (p.TryGetProperty("input", out var n)) part.Input = n.GetString();
+                        if (p.TryGetProperty("pivot", out var o)) part.Pivot = V(o);
+                        if (p.TryGetProperty("normal", out var u1)) part.Normal = V(u1);
+                        if (p.TryGetProperty("ahead", out var w)) part.Ahead = V(w);
+                        if (p.TryGetProperty("axis", out var x)) part.Axis = V(x);
                         list.Add(part);
                     }
                     m.Parts[h] = list.ToArray();
@@ -127,6 +140,7 @@ namespace OlliVR
             {
                 h.World[i] = device;
                 var part = h.Parts[i];
+                if (part.Input != null) { h.World[i] = device * Pressed(part); continue; }
                 if (part.Follow == 0f && part.Full == 0f && part.Angle == 0f) continue;   // the body, and what does not move
                 var c = new RenderModel_ComponentState_t();
                 if (!OpenVR.RenderModels.GetComponentStateForDevicePath(h.Render, part.Name, h.Source, ref mode, ref c)) continue;
@@ -142,6 +156,24 @@ namespace OlliVR
             h.Visible = true;
         }
 
+        /// <summary>Where a part is for as far as its control of the virtual gamepad is pressed.</summary>
+        static Matrix4x4 Pressed(Part part)
+        {
+            float pressed = ControllerPad.Control(part.Input, out var stick);
+            var move = Matrix4x4.Translate(part.Move * pressed);
+            Quaternion turn;
+            if (part.Normal != Vector3.zero)
+            {
+                var to = part.Ahead * stick.y + Vector3.Cross(part.Normal, part.Ahead) * stick.x;
+                float tilt = Mathf.Min(1f, stick.magnitude) * part.Angle * Mathf.Deg2Rad;
+                if (tilt < 1e-4f) return move;
+                turn = Quaternion.FromToRotation(part.Normal, part.Normal * Mathf.Cos(tilt) + to.normalized * Mathf.Sin(tilt));
+            }
+            else if (part.Axis != Vector3.zero) turn = Quaternion.AngleAxis(part.Angle * pressed, part.Axis);
+            else return move;
+            return move * Matrix4x4.Translate(part.Pivot) * Matrix4x4.Rotate(turn) * Matrix4x4.Translate(-part.Pivot);
+        }
+
         static void Identify(Hand h, int side, uint index, string wanted)
         {
             h.Index = index; h.Wanted = wanted;
@@ -150,10 +182,15 @@ namespace OlliVR
             VRSession.System.GetStringTrackedDeviceProperty(index, ETrackedDeviceProperty.Prop_RenderModelName_String, sb, 256, ref err);
             // Drivers of their own name them "{driver}/rendermodels/name" or "{driver}name".
             var held = sb.ToString();
+            sb.Clear();
+            VRSession.System.GetStringTrackedDeviceProperty(index, ETrackedDeviceProperty.Prop_ControllerType_String, sb, 256, ref err);
+            var type = sb.ToString();
             Model model = null; int best = 0;
             foreach (var m in models)
             {
                 if (string.Equals(m.Name, wanted?.Trim(), StringComparison.OrdinalIgnoreCase)) { model = m; best = int.MaxValue; break; }
+                foreach (var t in m.Types)
+                    if (best < 1000 && string.Equals(t, type, StringComparison.OrdinalIgnoreCase)) { model = m; best = 1000; }
                 // The longest match: "pico_4_ultra_controller" also has "pico".
                 foreach (var s in m.Matches)
                     if (s.Length > best && held.IndexOf(s, StringComparison.OrdinalIgnoreCase) >= 0) { model = m; best = s.Length; }
@@ -163,7 +200,7 @@ namespace OlliVR
             h.World = h.Parts == null ? null : new Matrix4x4[h.Parts.Length];
             h.Render = best == int.MaxValue ? model.Render[side] : held;
             OpenVR.Input.GetInputSourceHandle(side == 0 ? "/user/hand/left" : "/user/hand/right", ref h.Source);
-            Plugin.L.LogInfo($"Controllers in the room: {Sides[side]} is '{held}', shown as {model?.Name ?? "nothing (no model for it)"}.");
+            Plugin.L.LogInfo($"Controllers in the room: {Sides[side]} is '{held}' ({type}), shown as {model?.Name ?? "nothing (no model for it)"}.");
         }
 
         /// <summary>Draws the controllers; GL.modelview must hold the view.</summary>

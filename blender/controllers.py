@@ -8,7 +8,7 @@ blender -b --factory-startup -P blender/controllers.py [-- quest3 index ...]
 Measurements are in millimetres in SteamVR's device space (x right, y up, z towards the player), or on the plate:
 r right, d down towards the player, n out of the plate (towards the thumb). The left controller is the mirror image.
 Each moving part is a mesh of its own, in its rest position: the mod moves it as SteamVR says the real one moves.
-To add a controller: measure_controllers.py, then a line in SPECS.
+To add a controller: measure_controllers.py, then a line in SPECS. Without a SteamVR model to measure: controllers_extra.py.
 """
 import json
 import math
@@ -20,10 +20,12 @@ import bpy
 from mathutils import Matrix, Quaternion, Vector
 from toonkit import *
 from room import C, SUN
+from controllers_extra import EXTRA
 
 MM = 0.001
 with open(os.path.join(HERE, 'controllers.json')) as f:
     DATA = json.load(f)
+DATA.update(EXTRA)
 
 
 def dev(x, y, z):
@@ -109,8 +111,12 @@ LETTER = dict(
     A=[[(-.55, -.8), (0, .85), (.55, -.8)], [(-.33, -.2), (.33, -.2)]],
     B=[[(-.45, -.8), (-.45, .8), (.2, .8), (.45, .55), (.4, .2), (.1, .05), (-.45, .05)], [(.1, .05), (.5, -.2), (.5, -.55), (.2, -.8), (-.45, -.8)]],
     X=[[(-.5, -.8), (.5, .8)], [(-.5, .8), (.5, -.8)]],
-    Y=[[(-.5, .8), (0, 0), (.5, .8)], [(0, 0), (0, -.8)]])
-CAPS = dict(A='leaf', B='red', X='blue', Y='orange')
+    Y=[[(-.5, .8), (0, 0), (.5, .8)], [(0, 0), (0, -.8)]],
+    cross=[[(-.65, -.65), (.65, .65)], [(-.65, .65), (.65, -.65)]],
+    circle=[[(.75 * math.cos(math.pi * i / 10), .75 * math.sin(math.pi * i / 10)) for i in range(21)]],
+    square=[[(-.6, 0), (-.6, .6), (.6, .6), (.6, -.6), (-.6, -.6), (-.6, 0)]],
+    triangle=[[(0, -.5), (-.75, -.5), (0, .8), (.75, -.5), (0, -.5)]])
+CAPS = dict(A='leaf', B='red', X='blue', Y='orange', cross='blue', circle='red', square='pink', triangle='leaf')
 
 
 class Ctl:
@@ -182,7 +188,7 @@ class Ctl:
         self.add(lathe([(rad * 0.9, low), (rad, low + 0.4), (rad, high - 1.2), (rad * 0.86, high - 0.2), (rad * 0.6, high)], 18), col, M, smooth=True)
         m = -1 if self.left else 1
         for s in LETTER.get(letter, []):
-            self.stroke([(m * x * rad * 0.62, y * rad * 0.62, high + 0.15) for x, y in s], M, w=1.0 if letter == 'B' else 1.25, taper=False, ink=C['white'])
+            self.stroke([(m * x * rad * 0.62, y * rad * 0.62, high + 0.15) for x, y in s], M, w=1.0 if letter in ('B', 'circle', 'square', 'triangle') else 1.25, taper=False, ink=C['white'])
 
     def well(self, at, rad):
         self.part('body')
@@ -280,6 +286,24 @@ def frame(side):
 
 # ---- all the others: from their measurements and a few lines each ------------------------------------------------------
 
+def band(P, middle, width, thick, closed, n=14):
+    """A flat hoop along points (Blender space), its flat side facing the middle."""
+    def sp(c, e=3.0):
+        return math.copysign(abs(c) ** (2 / e), c)
+    V, F, m = [], [], len(P)
+    for i, p in enumerate(P):
+        t = (P[(i + 1) % m] - P[i - 1]) if closed or 0 < i < m - 1 else (P[1] - P[0] if i == 0 else P[-1] - P[-2])
+        out = p - middle; out = (out - t.normalized() * out.dot(t.normalized())).normalized(); wide = t.normalized().cross(out)
+        V += [tuple(p + wide * (width / 2 * sp(math.cos(2 * math.pi * k / n))) + out * (thick / 2 * sp(math.sin(2 * math.pi * k / n)))) for k in range(n)]
+    for i in range(m if closed else m - 1):
+        for k in range(n):
+            a, b, j = i * n + k, i * n + (k + 1) % n, (i + 1) % m * n
+            F.append((a, b, j + (k + 1) % n, j + k))
+    if not closed:
+        F += [tuple(range(n - 1, -1, -1)), tuple(range((m - 1) * n, m * n))]
+    return V, F
+
+
 def circle(c, u, v, ru, rv, n=36):
     """A closed ring through device space: centre, two directions and radii."""
     c, u, v = Vector(c), Vector(u).normalized(), Vector(v).normalized()
@@ -289,6 +313,7 @@ def circle(c, u, v, ru, rv, n=36):
 # face: the plate's outline (r, d of its middle, half width, half height, boxiness)
 # grip: ovals (z, x, y, half width, half height), its end
 # ring: the tracking ring as a fat tube (points, thickness, closed)
+# hoop: or as flat bands round a middle: (points, width, thickness, closed) each
 # main, accent: colours (left, right)
 SPECS = dict(
     quest3=dict(models=['oculus_quest_plus_controller'], lift=5.8, face=(-7.5, 40, 34, 32, 2.2), end=147,
@@ -327,7 +352,18 @@ SPECS = dict(
     focus3=dict(models=['vive_focus3_controller'], face=(-8, 43, 33, 31, 2.1), end=173,
                 grip=[(80, 1, -6, 16, 18), (95, 1.6, -6.5, 16, 19), (125, 1.2, -7.3, 16.3, 20), (150, 1.2, -5, 15.6, 18), (162, 1.2, -4.4, 14, 16)],
                 ring=(circle((-10, 19, 24), (1, 0, 0), (0, 1, 0), 42, 44), 7.5, True),
-                main=('navy', 'butter'), accent=('coral', 'turq')))
+                main=('navy', 'butter'), accent=('coral', 'turq')),
+    # Its ring goes round the whole hand: from the end of the grip over the wrist, and an arm to the front of the plate.
+    psvr2=dict(models=['playstation_vr2', 'psvr2'], types=['playstation_vr2_sense'], face=(-3, 47, 31, 27, 2.2), end=163, lift=4.8,
+               grip=[(86, -4, -6, 15, 17), (100, -4, -5.5, 15.5, 18), (120, -4, -6, 15.5, 18.5), (138, -4, -7, 14.5, 17), (151, -4, -7.5, 13.5, 15)],
+               middle=(14.3, 7.7, 104),
+               hoop=[([(-1, 68, 82), (-35, 52, 103), (-46, 25, 125), (-35, 7, 152), (0, -7, 168), (38, -15, 160), (67, -2, 142), (81, 10, 117), (78, 32, 92), (52, 58, 82)], 22, 7, True),
+                     ([(6, -20, 56), (26, -20, 53), (46, -16, 55), (64, -7, 67), (76, 8, 86), (80, 20, 105)], 19, 7, False)],
+               main=('white', 'navy'), accent=('blue', 'violet')),
+    cosmos=dict(models=['vive_cosmos', 'cosmos_controller'], types=['vive_cosmos_controller'], face=(-3, 37, 31, 27, 2.3), end=157, lift=4.8,
+                grip=[(80, 0, -3.5, 16, 18), (100, 0, -3.5, 16.5, 19), (125, 0, -3.5, 17, 19), (138, 0.2, -3.2, 16.5, 18), (147, 0.3, -3, 15, 16.5)],
+                middle=(-8, 22, 36), hoop=[(circle((-8, 22, 36), (1, 0, 0), (0, 1, 0), 51, 46), 34, 7, True)],
+                main=('aqua', 'plum'), accent=('red', 'yolk')))
 
 
 def role(part, side, family):
@@ -339,7 +375,11 @@ def role(part, side, family):
         p = dict(sys_button='menu', button='system').get(p, p)
     if family == 'vive' and p == 'button':
         p = 'menu'
-    for r, keys in dict(trigger=('trigger',), stick=('thumbstick', 'joystick'), squeeze=('squeeze',), grip=('grip',), pad=('trackpad',),
+    if p in LETTER:
+        return p
+    if p in ('options', 'create'):
+        return 'menu'
+    for r, keys in dict(trigger=('trigger',), stick=('stick',), bumper=('bumper',), squeeze=('squeeze',), grip=('grip',), pad=('trackpad',),
                         menu=('menu', 'enter'), system=('sys', 'home')).items():
         if any(k in p for k in keys):
             return r
@@ -415,6 +455,18 @@ def other(family, side):
             if closed or q + 1 < N:
                 add(tube(w, (thick + 0.5) * MM, 14), c.light, Matrix.Identity(4), smooth=True, line=None)
 
+    for pts, width, thick, closed in s.get('hoop', []):
+        pts = [dev(*p) for p in pts]; mid = dev(*s['middle'])
+        if len(pts) < 20:
+            # smooth_path has open ends: go round further, and keep one round.
+            q = pts[-3:] + pts + pts[:3] if closed else pts
+            q, _ = smooth_path(q, [1] * len(q), 5)
+            pts = q[15:15 + 5 * len(pts)] if closed else q
+        add(band(pts, mid, width * MM, thick * MM, closed), c.accent, Matrix.Identity(4), smooth=True)
+        N = len(pts)
+        for q in range(2, N - 2, max(4, N // (9 if closed else 3))):
+            add(band(pts[q:q + 2], mid, (width + 1) * MM, (thick + 1) * MM, False), c.light, Matrix.Identity(4), smooth=True, line=None)
+
     # ---- what you press
     seat = {k: P.on(at[k]) for k in at}
     size = {k: data[side][k]['size'] for k in at}
@@ -430,7 +482,7 @@ def other(family, side):
         elif what == 'menu':
             c.well(seat[k], 4.9)
             c.button(k, seat[k], C['white'], 4.0, 1.7, 2.0, press=1.7)
-            c.lines(seat[k], 4.65, 3)
+            c.lines(seat[k], 4.65, 2 if k == 'create' else 3)
         elif what == 'system':
             f = 0.8 if family == 'index' else 1.0
             c.well(seat[k], 5.4 * f)
@@ -467,6 +519,10 @@ def other(family, side):
             Vv, Ff = loft(prof, [(2.4, -half), (0, -half + 2.4), (0, half - 2.4), (2.4, half)])
             V2 = [tuple(dev(q.x + b, y, z)) for z, y, b in Vv]
             add((V2, [f[::-1] for f in Ff]), c.accent, Matrix.Identity(4), smooth=True)
+        elif what == 'bumper':
+            c.part(k, press=1.5)
+            r, d, h = seat[k]
+            add(blob(min(15, size[k][0] / 2 + 2), 7, 5.6, 3.2), c.light, P.pl(r, d, h), smooth=True)
         elif what in ('grip', 'squeeze'):
             q = at[k]
             zs = (112 if what == 'squeeze' else q.z)
@@ -519,7 +575,7 @@ def real(c, part):
     if kind in ('joystick', 'dpad', 'trackpad'):
         a = [math.radians(v) for v in mo['rotate_xyz']]
         R = Matrix.Rotation(a[2], 4, 'Z') @ Matrix.Rotation(a[1], 4, 'Y') @ Matrix.Rotation(a[0], 4, 'X')
-        if c.family == 'frame':     # its own frame lies along the plate
+        if c.family == 'frame' or 'estimated' in DATA[c.family]:     # its own frame lies along the plate
             pn = c.plate; f = -1 if c.left else 1
             cols = [Vector((f * v.x, v.y, v.z)) for v in (pn.r * f, pn.n, pn.d)]
             R = Matrix(((*[v.x for v in cols], 0), (*[v.y for v in cols], 0), (*[v.z for v in cols], 0), (0, 0, 0, 1)))
@@ -555,7 +611,23 @@ def describe(c):
     out = []
     for part, how in c.how.items():
         d = dict(name=part)
-        if not DATA[c.family][c.side][part]['motion'] or part == 'squeeze':
+        if 'estimated' in DATA[c.family]:
+            # By what is pressed on the gamepad: a stick tilts about a point, a trigger turns about its hinge.
+            p = DATA[c.family][c.side][part]; mo = p['motion']
+            u = lambda v, k=1: [round(v[0] * k, 7), round(v[1] * k, 7), round(-v[2] * k, 7)]
+            if p['input']:
+                d['input'] = p['input']
+                if mo['type'] == 'joystick':
+                    f = -1 if c.left else 1
+                    up = c.plate.n; back = c.plate.d
+                    d.update(pivot=u(mo['center']), angle=mo['joystick_rotation_x'][0], normal=u((up.x * f, up.y, up.z)), ahead=u((back.x * f, back.y, back.z), -1),
+                             move=u((up.x * f, up.y, up.z), mo['press_translate'][1]))
+                elif mo['type'] == 'rotate':
+                    # A turn about an axis, seen in a mirror (z flips), goes the other way round.
+                    d.update(pivot=u(mo['pivot']), angle=mo['value_mapping'][1] * how['follow'], axis=u(mo['axis'], -1))
+                else:
+                    d['move'] = u(shift(c, part))
+        elif not DATA[c.family][c.side][part]['motion'] or part == 'squeeze':
             pass        # SteamVR does not say how it is pressed: it stays as it is
         elif 'follow' in how:
             d['follow'] = how['follow']
@@ -669,9 +741,12 @@ def studio():
     sc.eevee.taa_render_samples = 16
     sc.view_settings.view_transform = 'Standard'
     sc.render.resolution_x, sc.render.resolution_y = 900, 640
-    cam = bpy.data.cameras.new('cam'); cam.clip_start = 0.01; cam.angle = math.radians(36)
+    cam = bpy.data.cameras.new('cam'); cam.clip_start = 0.01; cam.angle = math.radians(42)
     co = bpy.data.objects.new('cam', cam); sc.collection.objects.link(co); sc.camera = co
     return toon(), im, co
+
+
+OFF = 0.1
 
 
 def render(family, pair, mats):
@@ -682,13 +757,13 @@ def render(family, pair, mats):
     for c, obs in pair:
         for g, ob in obs.items():
             ob.data.materials.append(im if g.endswith('_ink') else tm)
-            ob.location.x = -0.085 if c.left else 0.085
+            ob.location.x = -OFF if c.left else OFF
     aim = dev(0, -4, 75)
     for name, at, pressed in (('player', (0, -0.24, 0.38), False), ('pressed', (0, -0.24, 0.38), True), ('front', (0.12, 0.42, 0.14), False), ('side', (0.44, -0.10, 0.10), False)):
         for c, obs in pair:
             for g, ob in obs.items():
                 part = g[len(f'ctl_{c.family}_{c.side}_'):].replace('_ink', '')
-                ob.matrix_world = Matrix.Translation((-0.085 if c.left else 0.085, 0, 0)) @ (moves(c, part)[0] if pressed and part != 'body' else Matrix.Identity(4))
+                ob.matrix_world = Matrix.Translation((-OFF if c.left else OFF, 0, 0)) @ (moves(c, part)[0] if pressed and part != 'body' else Matrix.Identity(4))
         co.location = aim + Vector(at)
         co.rotation_euler = (aim - co.location).to_track_quat('-Z', 'Y').to_euler()
         sc.render.filepath = os.path.join(HERE, 'renders', f'ctl_{family}_{name}.png')
@@ -717,7 +792,7 @@ def main(only):
                 tris += write_mesh(ob, os.path.join(out, g + '.bytes'), g.endswith('_ink'))[1]
             pair.append((c, obs)); sides[side] = describe(c)
             bad += check(c, obs)
-        info.append(dict(name=family, models=['frame_controller'] if family == 'frame' else SPECS[family]['models'],
+        info.append(dict(name=family, models=['frame_controller'] if family == 'frame' else SPECS[family]['models'], types=SPECS.get(family, {}).get('types', []),
                          render=[DATA[family]['model_left'], DATA[family]['model_right']], **sides))
         print(f'[ctl] {family}: {tris} triangles')
         render(family, pair, mats)
