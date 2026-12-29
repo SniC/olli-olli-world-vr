@@ -1,6 +1,6 @@
 # Running and screenshotting the VR room without a headset
 
-Instructions for a coding agent (or a person) working on OlliVR: how to build the mod, start the game with
+Instructions for a coding agent (or a person) working on OlliOlli World VR: how to build the mod, start the game with
 no headset on or connected, take screenshots of the VR room, and rebuild the room.
 Everything runs from a shell; the scripts are in `tools/dev/` and expect Git Bash on Windows.
 

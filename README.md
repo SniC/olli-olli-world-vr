@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/shack.jpg" alt="The beach shack: OlliOlli World on a TV between a cactus with a helmet and a loudspeaker with a face"></p>
 
-# OlliVR
+# OlliOlli World VR
 
 A mod that lets you play **OlliOlli World** in VR. You sit in a cartoon beach shack, made in the style of the game, and skate on a big 3D TV. Lean or move your head and you look into the level as if through a window.
 

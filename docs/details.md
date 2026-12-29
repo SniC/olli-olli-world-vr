@@ -1,4 +1,4 @@
-# OlliVR in detail
+# OlliOlli World VR in detail
 
 ## Settings
 They live in `BepInEx\config\olliolliworld.vr.cfg`, which is created on first launch.
