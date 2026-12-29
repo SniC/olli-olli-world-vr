@@ -102,6 +102,7 @@ namespace OlliVR
 
             VRSession.PollEvents();
             if (VRSession.RecenterRequested) { VRSession.RecenterRequested = false; haveOrigin = false; }
+            ControllerPad.Update();
             HandleRecenterInput();
 
             if (Time.unscaledTime >= nextSceneFixup)
@@ -303,6 +304,9 @@ namespace OlliVR
             Graphics.CopyTexture(screen.EyeLeft, 0, 0, 0, 0, ew, eh, screen.StereoTexture, 0, 0, 0, 0);
             Graphics.CopyTexture(screen.EyeRight, 0, 0, 0, 0, ew, eh, screen.StereoTexture, 0, 0, ew, 0);
             ForceOpaque(screen.StereoTexture);
+            // Where the eyes really are (EyeInScreenSpace scales the head movement for the game's 3D).
+            var toScreen = Quaternion.Inverse(screen.Rotation);
+            ambience.UpdateHands(screen, toScreen * (hmdPos + hmdRot * eyeOffsetL - screen.Center), toScreen * (hmdPos + hmdRot * eyeOffsetR - screen.Center));
             GL.IssuePluginEvent(VRSession.RenderEventFunc, VRSession.EventSubmitScreen);
 
             // The room around the screen, lit by this frame's image.
@@ -685,8 +689,10 @@ namespace OlliVR
 
         // ---- Diagnostics -----------------------------------------------------------------------------
 
+        /// <summary>Diagnostics: the game's skateboard meshes currently in memory (for the board in the room).</summary>
         void Capture(Vector3 hmdPos, Quaternion hmdRot)
         {
+
             try
             {
                 var dir = BepInEx.Paths.BepInExRootPath;

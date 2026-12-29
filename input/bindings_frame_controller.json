@@ -1,0 +1,171 @@
+{
+ "action_manifest_version": 0,
+ "app_key": "steam.app.1190170",
+ "bindings": {
+  "/actions/pad": {
+   "sources": [
+    {
+     "inputs": {
+      "position": {
+       "output": "/actions/pad/in/move_left"
+      },
+      "click": {
+       "output": "/actions/pad/in/stick_left"
+      }
+     },
+     "mode": "joystick",
+     "parameters": {
+      "deadzone_pct": "5"
+     },
+     "path": "/user/hand/left/input/thumbstick"
+    },
+    {
+     "inputs": {
+      "position": {
+       "output": "/actions/pad/in/move_right"
+      },
+      "click": {
+       "output": "/actions/pad/in/stick_right"
+      }
+     },
+     "mode": "joystick",
+     "parameters": {
+      "deadzone_pct": "5"
+     },
+     "path": "/user/hand/right/input/thumbstick"
+    },
+    {
+     "inputs": {
+      "pull": {
+       "output": "/actions/pad/in/trigger_left"
+      }
+     },
+     "mode": "trigger",
+     "path": "/user/hand/left/input/trigger"
+    },
+    {
+     "inputs": {
+      "pull": {
+       "output": "/actions/pad/in/trigger_right"
+      }
+     },
+     "mode": "trigger",
+     "path": "/user/hand/right/input/trigger"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/south"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/right/input/a"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/east"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/right/input/b"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/west"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/right/input/x"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/north"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/right/input/y"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/dpad_up"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/left/input/dpad_up"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/dpad_down"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/left/input/dpad_down"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/dpad_left"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/left/input/dpad_left"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/dpad_right"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/left/input/dpad_right"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/bumper_left"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/left/input/bumper"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/bumper_right"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/right/input/bumper"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/start"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/right/input/menu"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/select"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/left/input/view"
+    }
+   ]
+  }
+ },
+ "controller_type": "frame_controller",
+ "description": "The VR controllers as a gamepad.",
+ "name": "OlliVR gamepad",
+ "options": {},
+ "simulated_actions": []
+}

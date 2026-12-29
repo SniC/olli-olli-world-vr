@@ -132,6 +132,17 @@ namespace OlliVR
             return true;
         }
 
+        /// <summary>A device's pose for the frame being rendered: the same prediction as the head's. Call after GetPredictedHmdPose.</summary>
+        public static bool GetPredictedPose(uint index, out Vector3 pos, out Quaternion rot)
+        {
+            pos = Vector3.zero; rot = Quaternion.identity;
+            if (Headless || !Ready || index >= OpenVR.k_unMaxTrackedDeviceCount) return false;
+            var p = predictedPoses[index];
+            if (!p.bPoseIsValid || !p.bDeviceIsConnected) return false;
+            ToUnity(p.mDeviceToAbsoluteTracking, out pos, out rot);
+            return true;
+        }
+
         /// <summary>The HMD pose the current frame is being rendered with (raw OpenVR).</summary>
         public static HmdMatrix34_t LastRenderPose;
 
@@ -151,10 +162,12 @@ namespace OlliVR
         }
 
         public static bool RecenterRequested;
+        static int recenterIn;
 
         public static void PollEvents()
         {
             if (Headless) return;
+            if (recenterIn > 0 && --recenterIn == 0) RecenterRequested = true;
             var ev = new VREvent_t();
             uint size = (uint)Marshal.SizeOf<VREvent_t>();
             while (System.PollNextEvent(ref ev, size))
@@ -164,6 +177,15 @@ namespace OlliVR
                 {
                     // Headset put on: put the screen in front of the user.
                     RecenterRequested = true;
+                }
+                if ((EVREventType)ev.eventType == EVREventType.VREvent_SeatedZeroPoseReset ||
+                    (EVREventType)ev.eventType == EVREventType.VREvent_ChaperoneUniverseHasChanged)
+                {
+                    // Recentered in SteamVR (holding the controller's system button): all poses are now relative to a
+                    // new zero, so the screen's place, kept in the old one, is stale. A few frames later, so the
+                    // head pose is certainly in the new space.
+                    Plugin.L.LogInfo("SteamVR recentered: " + (EVREventType)ev.eventType);
+                    recenterIn = 3;
                 }
                 if ((EVREventType)ev.eventType == EVREventType.VREvent_Quit)
                 {

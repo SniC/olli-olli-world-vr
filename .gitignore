@@ -2,3 +2,8 @@ bin/
 obj/
 *.user
 .vs/
+captures/
+blender/out/
+blender/renders/
+blender/__pycache__/
+*.blend1

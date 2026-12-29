@@ -12,6 +12,7 @@ namespace OlliVR
         public readonly ConfigEntry<float> ScreenDistance;
         public readonly ConfigEntry<float> ScreenScale;
         public readonly ConfigEntry<float> ScreenHeightOffset;
+        public readonly ConfigEntry<float> SeatLower;
         public readonly ConfigEntry<string> RecenterKey;
 
         public readonly ConfigEntry<float> DepthStrength;
@@ -20,7 +21,9 @@ namespace OlliVR
 
         public readonly ConfigEntry<float> AmbientGlow;
         public readonly ConfigEntry<float> FloorReflection;
-        public readonly ConfigEntry<bool> LitShader;
+        public readonly ConfigEntry<bool> LitShader, SceneRoom, ToonRoom, VRControllers, ShowControllers;
+        public readonly ConfigEntry<float> SceneExposure;
+        public readonly ConfigEntry<int> SceneDebug;
 
         public readonly ConfigEntry<bool> FlipVertical;
         public readonly ConfigEntry<bool> ReplaceTAA;
@@ -67,6 +70,12 @@ namespace OlliVR
                 "perspective matches the flat game. Bigger = larger screen (slightly stronger perspective).");
             ScreenHeightOffset = f.Bind("Screen", "ScreenHeightOffset", 0.0f,
                 "Raise (+) or lower (-) the screen relative to your eye height, in metres.");
+            SeatLower = f.Bind("Screen", "SeatLower", 0.2f,
+                "Older rooms only (not ToonRoom): sit this much lower in the room, in metres (the room's floor comes up towards you; your real seated height is the starting point).");
+            VRControllers = f.Bind("General", "VRControllers", true,
+                "Use the VR controllers as a gamepad (rebind them in SteamVR). A real gamepad keeps working next to them.");
+            ShowControllers = f.Bind("General", "ShowControllers", true,
+                "Show your Steam Frame controllers in the beach shack (ToonRoom), with moving sticks, buttons and triggers.");
             RecenterKey = f.Bind("Screen", "RecenterKey", "F8",
                 "Keyboard key (UnityEngine.InputSystem.Key name) that puts the screen straight in front of you. " +
                 "Holding L3+R3 for 1s on a gamepad does the same.");
@@ -87,6 +96,12 @@ namespace OlliVR
                 "How glossy the varnished floor is: strength of the room's (and the TV's) reflection in it, 0 to 1. 0 = matte.");
             LitShader = f.Bind("Environment", "LitShader", true,
                 "Per-pixel lighting for the room (normal-mapped surfaces and highlights from the lamps and fire). Off = baked lighting only.");
+            ToonRoom = f.Bind("Environment", "ToonRoom", true,
+                "The skater's beach shack in the look of the game (ollivr_toon bundle). Off = the older rooms (SceneRoom or the log cabin).");
+            SceneRoom = f.Bind("Environment", "SceneRoom", false,
+                "Prototype: draw the room baked in the Unity editor (ollivr_scene bundle) instead of the log cabin.");
+            SceneExposure = f.Bind("Environment", "SceneExposure", 0.6f, "Brightness of the baked room (SceneRoom).");
+            SceneDebug = f.Bind("Environment", "SceneDebug", 0, "Baked room debug view: 0 normal, 1 albedo, 2 lightmap, 3 reflections.");
 
             FlipVertical = f.Bind("Rendering", "FlipVertical", true,
                 "Flip images vertically on submit. Toggle if the screen is upside down.");

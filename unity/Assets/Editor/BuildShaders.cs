@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -13,9 +15,9 @@ using UnityEngine;
 public static class BuildShaders
 {
     const string BuildDir = "Build";
-    const string BundleName = "ollivr_shaders";
+    const string BundleName = "ollivr_shaders", SceneBundleName = "ollivr_scene";
     const string GameVersion = "2020.3.22f1";
-    static readonly string[] Assets = { "Assets/Shaders/RoomLit.shader" };
+    static readonly string[] Assets = { "Assets/Shaders/RoomLit.shader", "Assets/Shaders/SceneLit.shader" };
 
     static BuildShaders()
     {
@@ -47,8 +49,15 @@ public static class BuildShaders
         if (Application.unityVersion != GameVersion)
             Debug.LogWarning($"OlliVR: building with {Application.unityVersion}; the game ({GameVersion}) will likely reject this bundle.");
         Directory.CreateDirectory(BuildDir);
-        var builds = new[] { new AssetBundleBuild { assetBundleName = BundleName, assetNames = Assets } };
-        var manifest = BuildPipeline.BuildAssetBundles(BuildDir, builds,
+        var builds = new List<AssetBundleBuild> { new AssetBundleBuild { assetBundleName = BundleName, assetNames = Assets } };
+        // The baked room (BuildScene), when it has been exported.
+        if (AssetDatabase.IsValidFolder(BuildScene.ExportDir))
+        {
+            var sceneAssets = AssetDatabase.FindAssets("", new[] { BuildScene.ExportDir })
+                .Select(AssetDatabase.GUIDToAssetPath).Where(p => !AssetDatabase.IsValidFolder(p)).ToArray();
+            builds.Add(new AssetBundleBuild { assetBundleName = SceneBundleName, assetNames = sceneAssets });
+        }
+        var manifest = BuildPipeline.BuildAssetBundles(BuildDir, builds.ToArray(),
             BuildAssetBundleOptions.ChunkBasedCompression | BuildAssetBundleOptions.StrictMode | BuildAssetBundleOptions.ForceRebuildAssetBundle,
             BuildTarget.StandaloneWindows64);
         if (manifest == null)
@@ -57,8 +66,12 @@ public static class BuildShaders
             return false;
         }
         Directory.CreateDirectory(Path.GetDirectoryName(Target));
-        File.Copy(Path.Combine(BuildDir, BundleName), Target, true);
-        Debug.Log("OlliVR: built " + Target);
+        foreach (var b in builds)
+        {
+            var dst = Path.GetFullPath(Path.Combine("..", "shaders", b.assetBundleName));
+            File.Copy(Path.Combine(BuildDir, b.assetBundleName), dst, true);
+            Debug.Log("OlliVR: built " + dst);
+        }
         return true;
     }
 }

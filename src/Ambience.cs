@@ -24,6 +24,9 @@ namespace OlliVR
 
         static readonly Color ClearColor = new(0.02f, 0.02f, 0.026f, 1f);
         const float GlowFalloff = 0.28f;   // metres for the glow to drop to ~37%: concentrated behind the TV
+        // Baked room (SceneLit): strength of the screen's ambilight, its light into the room, and the fire's flicker.
+        const float SceneGlowGain = 1.4f, SceneTvGain = 0.7f, SceneFlicker = 2.6f;
+        const float SceneTvMapGain = 1.0f, SceneFireMapFlicker = 1.3f;   // with the baked TV-only and fire-only maps
         const float GlowLitGain = 3.2f;    // multiplicative glow gain (surface * (1 + gain * glow)) per pass
         const int GlowLitPasses = 3;
         const float TvLightGain = 3.0f;    // light the TV screen throws into the room, per pass (two passes)
@@ -34,10 +37,24 @@ namespace OlliVR
         Material depthMat, texMat, texMatZ, glowMat, addMat, glowLitMat, tvMat;
         // Per-pixel lit room shader from our AssetBundle (null: baked lighting through UI/Default).
         Material litMat;
+        readonly BakedRoom bakedRoom = new();
+        readonly SkateProps skateProps = new();   // the game's own skate gear in the baked room's prop slots
+        readonly ToonRoom toonRoom = new();       // the beach shack in the game's own look
+        readonly SkateProps toonProps = new();
+        readonly ToonHands toonHands = new();     // your controllers, in the shack's look
+        bool ToonMode => toonRoom.Ready && Plugin.Cfg.ToonRoom.Value;
+        bool SceneMode => bakedRoom.Ready && Plugin.Cfg.SceneRoom.Value && !ToonMode;
+        Vector3 toonTvC; Vector2 toonTvHalf;      // the TV its frame was built for
+        /// <summary>Toon room -> room frame: hung from the screen, not from the real floor, so the TV always stands on its
+        /// bench and the recentred head always sits at the height the room was made for, whatever the real chair.</summary>
+        Vector3 ToonOffset => new(0, room.TvNowCentre.y - ToonRoom.TvY, room.TvNowCentre.z - ToonRoom.TvZ);
         static readonly int IdLightPos = Shader.PropertyToID("_OlliLightPos"), IdLightCol = Shader.PropertyToID("_OlliLightCol"),
             IdLightCount = Shader.PropertyToID("_OlliLightCount"), IdEye = Shader.PropertyToID("_OlliEye"), IdFire = Shader.PropertyToID("_OlliFire"),
             IdBump = Shader.PropertyToID("_BumpMap"), IdBumpScale = Shader.PropertyToID("_BumpScale"), IdRough = Shader.PropertyToID("_Roughness"),
             IdSpec = Shader.PropertyToID("_Specular"), IdSheen = Shader.PropertyToID("_Sheen");
+
+        /// <summary>The ollivr_shaders bundle (also holds OlliVR/SceneLit for the baked room).</summary>
+        internal static AssetBundle ShaderBundle;
 
         /// <summary>Loads OlliVR/RoomLit from the ollivr_shaders bundle next to the plugin.</summary>
         static Material LoadLitMaterial()
@@ -48,6 +65,7 @@ namespace OlliVR
                 var path = System.IO.Path.Combine(dir ?? "", "ollivr_shaders");
                 if (!System.IO.File.Exists(path)) { Plugin.L.LogWarning($"Lit shader bundle not found at {path}; baked lighting only."); return null; }
                 var bundle = AssetBundle.LoadFromFile(path);
+                ShaderBundle = bundle;
                 if (bundle == null) { Plugin.L.LogWarning("Lit shader bundle failed to load."); return null; }
                 var obj = bundle.LoadAsset("Assets/Shaders/RoomLit.shader", Il2CppInterop.Runtime.Il2CppType.Of<Shader>());
                 var shader = obj != null ? obj.TryCast<Shader>() : Shader.Find("OlliVR/RoomLit");
@@ -116,6 +134,8 @@ namespace OlliVR
             texMat = TexturedMat(textured, CompareFunction.Always);
             texMatZ = TexturedMat(textured, CompareFunction.LessEqual);
             litMat = LoadLitMaterial();   // used while LitShader is on (checked live)
+            toonRoom.Load();
+            bakedRoom.Load(ShaderBundle);
 
             // An additive textured shader makes the screen glow add light instead of tinting; fall back otherwise.
             // Additive textured light: Particles/Standard Unlit has configurable blending, so light is added on
@@ -272,6 +292,16 @@ namespace OlliVR
         Mesh glowMesh;
         float fireIntensity = 1f, fireTarget = 1f, nextFireChange;
 
+        /// <summary>
+        /// Moves the controllers to this frame's pose and cuts them out of the TV picture where they are in front of it.
+        /// Before the picture goes to SteamVR; the eyes are in screen space (metres, screen centre at 0, z towards the screen).
+        /// </summary>
+        public void UpdateHands(ScreenOverlays screen, Vector3 eyeL, Vector3 eyeR)
+        {
+            toonHands.Update(ready && ToonMode && Plugin.Cfg.ShowControllers.Value);
+            toonHands.CutOut(toonRoom, screen, eyeL, eyeR);
+        }
+
         /// <summary>Renders both eyes of the room for the given head pose and screen placement.</summary>
         public void Render(Vector3 hmdPos, Quaternion hmdRot, Vector3 originPos, Quaternion originRot,
                            ScreenOverlays screen)
@@ -290,7 +320,7 @@ namespace OlliVR
 
             // Room frame: origin at the recentered head, axes of the recentered yaw.
             var roomM = Matrix4x4.TRS(originPos, originRot, Vector3.one);
-            float floorY = (seatedHeight > 0.3f ? -seatedHeight : -1.2f) - originPos.y;
+            float floorY = (seatedHeight > 0.3f ? -seatedHeight : -1.2f) + Mathf.Max(0f, Plugin.Cfg.SeatLower.Value) - originPos.y;
             float d = Mathf.Max(0.3f, Plugin.Cfg.ScreenDistance.Value);
             var c = new Vector3(0, Plugin.Cfg.ScreenHeightOffset.Value, d);
             float sw = screen.WidthMeters, sh = screen.HeightMeters;
@@ -321,17 +351,32 @@ namespace OlliVR
             }
 
             room.TryFinish();
+            bool toon = ToonMode;
+            if (SceneMode && bakedRoom != null) skateProps.Build(bakedRoom);
+            if (toon)
+            {
+                toonProps.Build(toonRoom);
+                var tc = room.TvNowCentre - ToonOffset;
+                if ((tc - toonTvC).sqrMagnitude > 1e-6f || (room.TvNowHalf - toonTvHalf).sqrMagnitude > 1e-6f)
+                {
+                    toonTvC = tc; toonTvHalf = room.TvNowHalf;
+                    toonRoom.BuildTv(tc, toonTvHalf);
+                }
+            }
             lastOriginPos = originPos; lastOriginRot = originRot;
             lastC = c; lastSw = sw; lastSh = sh; lastFloorY = floorY; lastGlow = glow; lastReflection = reflection;
-            AnimateFire();
-            float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
-            snowOffset1 = Mathf.Repeat(snowOffset1 + dt * 0.10f, 1f);
-            snowOffset2 = Mathf.Repeat(snowOffset2 + dt * 0.06f, 1f);
+            if (!toon)   // the lodge's fire, snow and dust
+            {
+                AnimateFire();
+                float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+                snowOffset1 = Mathf.Repeat(snowOffset1 + dt * 0.10f, 1f);
+                snowOffset2 = Mathf.Repeat(snowOffset2 + dt * 0.06f, 1f);
 
-            UpdateSparks(dt);
-            var headLocal = Quaternion.Inverse(originRot) * hmdRot;
-            UpdateSnowfall(dt, headLocal * Vector3.right, headLocal * Vector3.up);
-            UpdateMotes(dt, headLocal * Vector3.right, headLocal * Vector3.up);
+                UpdateSparks(dt);
+                var headLocal = Quaternion.Inverse(originRot) * hmdRot;
+                UpdateSnowfall(dt, headLocal * Vector3.right, headLocal * Vector3.up);
+                UpdateMotes(dt, headLocal * Vector3.right, headLocal * Vector3.up);
+            }
             lastScreenImg = screen.StereoTexture;
             RenderEye(msaaL, reflL, hmdPos + hmdRot * eyePosL, hmdRot * eyeRotL, projL, roomM, originRot, floorY, glow, reflection, screen.StereoTexture, 0f, 0.5f);
             msaaL.ResolveAntiAliasedSurface(Left);
@@ -359,7 +404,22 @@ namespace OlliVR
                 DrawScreenForCapture(rt, lastOriginPos, rot, proj, roomM, screenImage);
                 save(rt, System.IO.Path.Combine(dir, $"OlliVR_capture_Room{name}.png"));
             }
+            if (ToonMode)
+            {
+                // Close-ups (debug) of the props and corners: target and eye in toon-room coordinates.
+                foreach (var (name, target, eye) in new[] { ("Decks", new Vector3(-1.2f, 1.5f, -2.9f), new Vector3(-1.2f, 1.5f, -1.6f)), ("Door", new Vector3(0.6f, 0.7f, -2.8f), new Vector3(0.6f, 1.3f, -1.5f)),
+                                                            ("Ramp", new Vector3(-3.2f, 1.5f, 1.1f), new Vector3(-1.8f, 1.6f, 0.8f)), ("Helmet", new Vector3(-1.9f, 1.1f, 2.1f), new Vector3(-1.2f, 1.4f, 0.9f)),
+                                                            ("Floor", new Vector3(1.9f, 0.1f, 0.4f), new Vector3(0.9f, 1.1f, 0.0f)), ("Table", new Vector3(0f, 0.45f, 1.2f), new Vector3(0f, 1.1f, 0.6f)),
+                                                            ("Locker", new Vector3(-2.95f, 0.8f, -2.4f), new Vector3(-2.0f, 1.2f, -1.2f)), ("Posters", new Vector3(3.4f, 1.6f, -2.1f), new Vector3(2.0f, 1.5f, -1.6f)),
+                                                            ("Hatch", new Vector3(3.5f, 1.6f, 0.2f), new Vector3(2.0f, 1.45f, 0.2f)) })
+                {
+                    var rotL = Quaternion.LookRotation(target - eye, Vector3.up);
+                    RenderEye(rt, reflCap, roomM.MultiplyPoint3x4(eye + ToonOffset), lastOriginRot * rotL, proj, roomM, lastOriginRot, lastFloorY, lastGlow, lastReflection, lastScreenImg, 0f, 0.5f);
+                    save(rt, System.IO.Path.Combine(dir, $"OlliVR_capture_Prop{name}.png"));
+                }
+            }
             // Close-ups (debug): the floor lamp and the window.
+            else
             foreach (var (name, target, offset) in new[] { ("Lamp", room.LampPos, new Vector3(-0.75f, 0.1f, -0.75f)), ("Window", room.WindowCenter, new Vector3(-1.3f, -0.05f, -0.2f)) })
             {
                 var eyeL = target + offset;
@@ -367,6 +427,22 @@ namespace OlliVR
                 var eyeW = roomM.MultiplyPoint3x4(eyeL);
                 RenderEye(rt, reflCap, eyeW, lastOriginRot * rotL, proj, roomM, lastOriginRot, lastFloorY, lastGlow, lastReflection, lastScreenImg, 0f, 0.5f);
                 save(rt, System.IO.Path.Combine(dir, $"OlliVR_capture_Room{name}.png"));
+            }
+            if (SceneMode && bakedRoom != null)
+            {
+                // Close-ups (debug) of the skate props, from 1.1 m towards the middle of the room (baked-room coordinates).
+                var toRoom = new Vector3(0, room.Floor, room.ZFront - bakedRoom.FrontZ);
+                foreach (var (name, target) in new[] { ("Decks", new Vector3(-1.9f, 1.3f, -2.4f)), ("Door", new Vector3(2.3f, 0.9f, -2.35f)),
+                                                       ("Shelf", new Vector3(-2.05f, 1.45f, 2.2f)), ("Crate", new Vector3(1.52f, 0.35f, 2.15f)),
+                                                       ("Snowboard", new Vector3(2.6f, 1.1f, -1.4f)), ("Table", new Vector3(0f, 0.45f, 1.1f)),
+                                                       ("Books", new Vector3(-0.45f, 0.9f, -2.3f)) })
+                {
+                    var t = target + toRoom;
+                    var eyeL = t + (new Vector3(0, room.Floor + 1.3f, 0) - t).normalized * 1.1f;
+                    var rotL = Quaternion.LookRotation(t - eyeL, Vector3.up);
+                    RenderEye(rt, reflCap, roomM.MultiplyPoint3x4(eyeL), lastOriginRot * rotL, proj, roomM, lastOriginRot, lastFloorY, lastGlow, lastReflection, lastScreenImg, 0f, 0.5f);
+                    save(rt, System.IO.Path.Combine(dir, $"OlliVR_capture_Prop{name}.png"));
+                }
             }
             rt.Release();
             reflCap.Release();
@@ -423,7 +499,7 @@ namespace OlliVR
             var localRot = Quaternion.Inverse(roomRot) * eyeRot;
             var camRight = localRot * Vector3.right;
             var camUp = localRot * Vector3.up;
-            bool doRefl = refl != null && reflection > 0f && room.Opaque.Count > 0;
+            bool doRefl = refl != null && reflection > 0f && room.Opaque.Count > 0 && !SceneMode && !ToonMode;   // the baked room reflects through its probe
 
             if (doRefl)
             {
@@ -466,6 +542,71 @@ namespace OlliVR
                        Texture screenImg, float su0, float su1, bool main)
         {
             GL.modelview = view;
+            if (ToonMode)
+            {
+                var toonModel = model * Matrix4x4.Translate(ToonOffset);
+                toonRoom.Draw(view, toonModel, toonTvC, toonTvHalf, glowSmooth, avgSmooth, glow);
+                toonProps.Draw(toonRoom, toonModel);
+                toonHands.Draw(toonRoom, view, lastOriginRot);
+                return;
+            }
+            if (SceneMode)
+            {
+                // Prototype: the room baked in the Unity editor, placed with its floor on ours and its TV wall
+                // where the lodge's would be. Only the TV comes from the procedural room.
+                var offset = new Vector3(0, room.Floor, room.ZFront - bakedRoom.FrontZ);   // baked room -> room frame
+                var sceneModel = model * Matrix4x4.Translate(offset);
+                var (firePos, fireCol, fireRadius) = room.FireLightInfo;
+                var live = new BakedRoom.Live
+                {
+                    // The screen's light (ambilight behind it, its average colour in front), as on the lodge.
+                    TvCentre = room.TvNowCentre - offset, TvHalf = room.TvNowHalf,
+                    Glow = glowSmooth, TvAvg = avgSmooth,
+                    GlowGain = glow * SceneGlowGain, TvGain = glow * SceneTvGain, GlowFalloff = GlowFalloff,
+                    // The fire's flicker around its mean (the bake holds the steady fire).
+                    FirePos = firePos - offset, FireRadius = fireRadius, FireCol = fireCol,
+                    Flicker = (fireIntensity - 0.92f) * SceneFlicker,
+                    TvMapGain = glow * SceneTvMapGain,
+                    FireMapScale = (fireIntensity / 0.92f - 1f) * SceneFireMapFlicker,
+                };
+                bakedRoom.Draw(view, sceneModel, live);
+                // The game's own decks, boards, gear and art (see SkateProps), lit by the bake's light probes.
+                skateProps.Draw(bakedRoom, sceneModel);
+                if (room.TvPart.HasValue)
+                {
+                    depthMat.SetPass(0);
+                    Graphics.DrawMeshNow(room.TvPart.Value.Mesh, model);
+                    texMatZ.mainTexture = room.TvPart.Value.Tex;
+                    texMatZ.SetPass(0);
+                    Graphics.DrawMeshNow(room.TvPart.Value.Mesh, model);
+                }
+                // The live parts stay procedural: the view outside, fire, candle flames, snow, dust and halos.
+                foreach (var part in room.OutsideOpaque)
+                {
+                    depthMat.SetPass(0);
+                    Graphics.DrawMeshNow(part.Mesh, model);
+                    texMatZ.mainTexture = part.Tex;
+                    texMatZ.SetPass(0);
+                    Graphics.DrawMeshNow(part.Mesh, model);
+                }
+                foreach (var part in room.Outside)
+                {
+                    texMatZ.mainTexture = part.Tex;
+                    texMatZ.SetPass(0);
+                    Graphics.DrawMeshNow(part.Mesh, model);
+                }
+                GL.modelview = view * model;
+                DrawFlames();
+                DrawCandleFlames(eyeLocal);
+                DrawSnowfall(view, model);
+                if (main)
+                {
+                    DrawMotes(view, model);
+                    DrawSparks(camRight, camUp);
+                    DrawHalos(view, model, eyeLocal, camRight, camUp);
+                }
+                return;
+            }
             // Opaque room. Baked parts: depth, then texture where the depth matches. With the lit shader (main
             // view only; the blurred floor reflection keeps the cheap baked look): depth for all lit parts first,
             // so the per-pixel lighting only runs on pixels that end up visible.
@@ -657,7 +798,7 @@ namespace OlliVR
                 var a = c - r - u; var b = c - r + u; var d = c + r + u; var e = c + r - u;
                 haloV[i * 4] = new Vector3(a.X, a.Y, a.Z); haloV[i * 4 + 1] = new Vector3(b.X, b.Y, b.Z);
                 haloV[i * 4 + 2] = new Vector3(d.X, d.Y, d.Z); haloV[i * 4 + 3] = new Vector3(e.X, e.Y, e.Z);
-                var col = g.colour * (k * 2.2f);
+                var col = HiddenTag(room.GlowTags, i) ? Color.black : g.colour * (k * 2.2f);
                 col.a = 1f;
                 haloC[i * 4] = col; haloC[i * 4 + 1] = col; haloC[i * 4 + 2] = col; haloC[i * 4 + 3] = col;
             }
@@ -718,6 +859,10 @@ namespace OlliVR
         }
 
         /// <summary>Small animated candle flames, each turned to face the eye (rotating about the vertical).</summary>
+        /// <summary>Flames and glows of procedural pieces the baked room replaced with models are not drawn.</summary>
+        bool HiddenTag(System.Collections.Generic.List<string> tags, int i)
+            => SceneMode && i < tags.Count && tags[i] != null && bakedRoom.Replaced.Contains(tags[i]);
+
         void DrawCandleFlames(Vector3 eyeLocalU)
         {
             if (room.Candles.Count == 0) return;
@@ -730,6 +875,7 @@ namespace OlliVR
             GL.Color(Color.white);
             for (int i = 0; i < room.Candles.Count; i++)
             {
+                if (HiddenTag(room.CandleTags, i)) continue;
                 var (pu, s) = room.Candles[i];
                 var p = N3(pu);
                 var toEye = eye - p; toEye.Y = 0f;

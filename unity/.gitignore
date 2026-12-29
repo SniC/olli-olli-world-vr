@@ -6,3 +6,10 @@ UserSettings/
 *.csproj
 *.sln
 build.log
+Assets/Generated/
+Assets/Generated.meta
+Assets/Scenes/
+Assets/Scenes.meta
+Assets/PolyHaven/
+Assets/PolyHaven.meta
+Import/

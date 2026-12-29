@@ -1,0 +1,138 @@
+{
+ "default_bindings": [
+  {
+   "controller_type": "frame_controller",
+   "binding_url": "bindings_frame_controller.json"
+  },
+  {
+   "controller_type": "knuckles",
+   "binding_url": "bindings_knuckles.json"
+  },
+  {
+   "controller_type": "oculus_touch",
+   "binding_url": "bindings_oculus_touch.json"
+  }
+ ],
+ "actions": [
+  {
+   "name": "/actions/pad/in/south",
+   "type": "boolean",
+   "requirement": "optional"
+  },
+  {
+   "name": "/actions/pad/in/east",
+   "type": "boolean",
+   "requirement": "optional"
+  },
+  {
+   "name": "/actions/pad/in/west",
+   "type": "boolean",
+   "requirement": "optional"
+  },
+  {
+   "name": "/actions/pad/in/north",
+   "type": "boolean",
+   "requirement": "optional"
+  },
+  {
+   "name": "/actions/pad/in/dpad_up",
+   "type": "boolean",
+   "requirement": "optional"
+  },
+  {
+   "name": "/actions/pad/in/dpad_down",
+   "type": "boolean",
+   "requirement": "optional"
+  },
+  {
+   "name": "/actions/pad/in/dpad_left",
+   "type": "boolean",
+   "requirement": "optional"
+  },
+  {
+   "name": "/actions/pad/in/dpad_right",
+   "type": "boolean",
+   "requirement": "optional"
+  },
+  {
+   "name": "/actions/pad/in/bumper_left",
+   "type": "boolean",
+   "requirement": "optional"
+  },
+  {
+   "name": "/actions/pad/in/bumper_right",
+   "type": "boolean",
+   "requirement": "optional"
+  },
+  {
+   "name": "/actions/pad/in/stick_left",
+   "type": "boolean",
+   "requirement": "optional"
+  },
+  {
+   "name": "/actions/pad/in/stick_right",
+   "type": "boolean",
+   "requirement": "optional"
+  },
+  {
+   "name": "/actions/pad/in/start",
+   "type": "boolean",
+   "requirement": "optional"
+  },
+  {
+   "name": "/actions/pad/in/select",
+   "type": "boolean",
+   "requirement": "optional"
+  },
+  {
+   "name": "/actions/pad/in/trigger_left",
+   "type": "vector1",
+   "requirement": "optional"
+  },
+  {
+   "name": "/actions/pad/in/trigger_right",
+   "type": "vector1",
+   "requirement": "optional"
+  },
+  {
+   "name": "/actions/pad/in/move_left",
+   "type": "vector2",
+   "requirement": "optional"
+  },
+  {
+   "name": "/actions/pad/in/move_right",
+   "type": "vector2",
+   "requirement": "optional"
+  }
+ ],
+ "action_sets": [
+  {
+   "name": "/actions/pad",
+   "usage": "leftright"
+  }
+ ],
+ "localization": [
+  {
+   "language_tag": "en_US",
+   "/actions/pad": "Gamepad",
+   "/actions/pad/in/south": "A (south)",
+   "/actions/pad/in/east": "B (east)",
+   "/actions/pad/in/west": "X (west)",
+   "/actions/pad/in/north": "Y (north)",
+   "/actions/pad/in/dpad_up": "D-pad up",
+   "/actions/pad/in/dpad_down": "D-pad down",
+   "/actions/pad/in/dpad_left": "D-pad left",
+   "/actions/pad/in/dpad_right": "D-pad right",
+   "/actions/pad/in/bumper_left": "Left bumper",
+   "/actions/pad/in/bumper_right": "Right bumper",
+   "/actions/pad/in/stick_left": "Left stick click",
+   "/actions/pad/in/stick_right": "Right stick click",
+   "/actions/pad/in/start": "Menu / start",
+   "/actions/pad/in/select": "View / select",
+   "/actions/pad/in/trigger_left": "Left trigger",
+   "/actions/pad/in/trigger_right": "Right trigger",
+   "/actions/pad/in/move_left": "Left stick",
+   "/actions/pad/in/move_right": "Right stick"
+  }
+ ]
+}

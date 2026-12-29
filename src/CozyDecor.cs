@@ -24,11 +24,18 @@ namespace OlliVR
             float W = RoomHalfW;
 
             // ---- wall sconces either side of the door (back wall) ----
+            int sconceNo = 0;
             foreach (var sx in new[] { doorRect.xMin - 0.32f, doorRect.xMax + 0.25f })
+            {
+                CurTag = "sconce" + (++sconceNo);
                 Sconce(k, new Vector3(sx, F + 1.82f, ZBack + LogR + 0.01f), Vector3.forward);
+            }
+            CurTag = null;
 
             // ---- table lamp on the side table by the armchair ----
+            CurTag = "x_tablelamp";   // the baked room has no chair corner
             TableLamp(k, sideTable + new Vector3(-0.09f, 0.555f, -0.08f));   // back of the table; books and mug in front
+            CurTag = null;
 
             // ---- curtains on an iron rod, and a cushioned window seat below ----
             float wz0 = windowRect.xMin, wz1 = windowRect.xMax, wy0 = windowRect.yMin, wy1 = windowRect.yMax;
@@ -67,29 +74,43 @@ namespace OlliVR
 
             // ---- fireplace dressing: tool set, log basket, antlers above the mantel, pine cones and books ----
             FireTools(k, new Vector3(cx1 + 0.22f, F + 0.06f, fz + cw / 2 - 0.05f));
+            CurTag = "logbasket";
             LogBasket(k, new Vector3(-W + LogR + 0.38f, F, fz - cw / 2 - 0.42f));
+            CurTag = null;
+            CurTag = "x_antlers";
             Antlers(k, new Vector3(cx1 + 0.03f, mantelY + 0.62f, fz));
+            CurTag = null;
             for (int i = 0; i < 4; i++)
                 PineCone(k.Plain, new Vector3(cx1 - 0.05f + 0.04f * (i % 2), mantelY + 0.1f, fz - 0.32f + i * 0.07f));
+            CurTag = "x_books";
             for (int i = 0; i < 3; i++)
                 k.Plain.RoundBox(new Vector3(cx1 - 0.08f, mantelY + 0.085f + i * 0.032f, fz + 0.42f), new Vector3(0.16f, 0.03f, 0.22f - 0.02f * i), 0.004f,
                                  new[] { DeepRed, ForestGreen, Cream }[i], Quaternion.Euler(0, 8f * i, 0), occ: false);
 
+            CurTag = null;
             // ---- wall decor: crossed snowshoes, a trail map, a wall clock ----
+            CurTag = "x_snowshoes";   // the baked room hangs a deck wall here instead
             Snowshoes(k, new Vector3(-1.72f, F + 1.78f, ZBack + LogR + 0.03f));   // back wall above the armchair
+            CurTag = null;
             Picture(k.Boards, k.Map, new Vector3(-W + LogR + 0.02f, F + 1.6f, -2.05f), Vector3.right, 0.56f, 0.42f, new Color(0.30f, 0.20f, 0.13f));
             WallClock(k, new Vector3(-W + LogR + 0.03f, F + 1.95f, -0.45f), Vector3.right);
 
             // ---- picture lights over the two paintings ----
+            CurTag = "x_picturelight";
             PictureLight(k, new Vector3(W - LogR - 0.02f, F + 1.62f + 0.27f + 0.06f, -1.75f), Vector3.left, 0.5f);
             PictureLight(k, new Vector3(-W + LogR + 0.02f, F + 1.65f + 0.225f + 0.06f, -1.2f), Vector3.right, 0.42f);
+            CurTag = null;
 
             // ---- cowhide under the coffee table, a basket of blankets by the sofa ----
             k.Cowhide.Blob(new Vector3(0.05f, F + 0.012f, 1.05f), 0.95f, 0.7f, Color.white, 5, 1.9f);
+            CurTag = "blanketbasket";
             BlanketBasket(k, new Vector3(1.32f, F, -0.15f));
+            CurTag = null;
 
             // ---- the sofa you sit on ----
+            CurTag = "sofa";
             Sofa(k, new Vector3(0f, F, -0.05f));
+            CurTag = null;
         }
 
         // ---- lights -------------------------------------------------------------------------------------
@@ -107,8 +128,8 @@ namespace OlliVR
             k.Plain.Cylinder(bulb - Vector3.up * 0.03f, 0.05f, 0.075f, 0.1f, new Color(0.85f, 0.52f, 0.22f) * 0.55f, 16, emissive: true, open: true);
             k.Plain.Sphere(bulb, 0.016f, new Color(1f, 0.86f, 0.6f), emissive: true);
             lights.Add(new PointLight { Pos = bulb + n * 0.02f, Col = new Color(1.0f, 0.62f, 0.30f) * 0.38f, Radius = 0.6f });
-            Glows.Add((bulb, 0.08f, new Color(0.16f, 0.10f, 0.04f), false));
-            Glows.Add((bulb, 0.5f, new Color(0.035f, 0.02f, 0.008f), false));   // warm haze around it
+            AddGlow((bulb, 0.08f, new Color(0.16f, 0.10f, 0.04f), false));
+            AddGlow((bulb, 0.5f, new Color(0.035f, 0.02f, 0.008f), false));   // warm haze around it
         }
 
         /// <summary>A ceramic table lamp with a small fabric shade glowing from inside.</summary>
@@ -130,8 +151,8 @@ namespace OlliVR
             }
             var bulb = shadeBase + Vector3.up * 0.07f;
             k.Plain.Sphere(bulb, 0.025f, new Color(1f, 0.92f, 0.75f), emissive: true);
-            lights.Add(new PointLight { Pos = bulb, Col = new Color(1.0f, 0.62f, 0.30f) * 0.75f, Radius = 0.55f, Lamp = true });
-            Glows.Add((bulb, 0.55f, new Color(0.04f, 0.025f, 0.01f), false));   // warm haze
+            lights.Add(new PointLight { Pos = bulb, Col = new Color(1.0f, 0.62f, 0.30f) * 0.75f, Radius = 0.55f, Lamp = true, Kind = "tablelamp" });
+            AddGlow((bulb, 0.55f, new Color(0.04f, 0.025f, 0.01f), false));   // warm haze
             MoteSources.Add((bulb, 0.6f));
         }
 
