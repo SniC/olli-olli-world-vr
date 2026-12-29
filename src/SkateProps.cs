@@ -8,15 +8,22 @@ using UnityEngine.ResourceManagement.ResourceLocations;
 namespace OlliVR
 {
     /// <summary>
-    /// The skater's touches in the baked room: the game's own decks, boards, wheels, helmet, knee pads, shoes, level
-    /// art and crew logos, loaded at runtime through the game's Addressables (nothing of the game ships with the
-    /// mod) and put in the prop slots the bake defines (unity/Assets/Editor/BuildLodge.Skate.cs, which documents
-    /// each kind's frame). Each slot is lit by its baked light probe.
+    /// The skater's touches in the room: the game's own decks, boards, wheels, helmet, knee pads, shoes, level art and
+    /// crew logos, loaded at runtime through the game's Addressables (nothing of the game ships with the mod) and put
+    /// in the slots of the room's design (blender/room.py).
     /// </summary>
     internal sealed class SkateProps
     {
+        /// <summary>A place for a piece of gear. The frame of each kind is in Make.</summary>
+        public struct Slot
+        {
+            public string Name, Kind; public string[] Keys;
+            public Vector3 Pos; public Quaternion Rot; public float Size, W, H;
+            public float Tone;   // 1 = in the light, 0 = in shadow
+        }
+
         struct Piece { public Mesh Mesh; public Texture Tex; public float Cutoff; }
-        sealed class Placed { public BakedRoom.Prop Prop; public readonly List<Piece> Pieces = new(); }
+        sealed class Placed { public Slot Prop; public readonly List<Piece> Pieces = new(); }
 
         readonly List<Placed> placed = new();
         Dictionary<string, List<IResourceLocation>> locs;
@@ -27,7 +34,7 @@ namespace OlliVR
         public bool Done => done;
 
         /// <summary>Loads and places everything once (blocking, a fraction of a second), after the room is up.</summary>
-        public void Build(IPropRoom room)
+        public void Build(ToonRoom room)
         {
             if (done || room == null || !room.Ready) return;
             done = true;
@@ -49,11 +56,11 @@ namespace OlliVR
             Plugin.L.LogInfo($"Skate props: {n} of {room.PropSlots.Count} placed in {sw.ElapsedMilliseconds} ms.");
         }
 
-        public void Draw(IPropRoom room, Matrix4x4 model)
+        public void Draw(ToonRoom room, Matrix4x4 model)
         {
             foreach (var pl in placed)
                 foreach (var pc in pl.Pieces)
-                    room.DrawProp(pc.Mesh, pc.Tex, model, pl.Prop.Sh, pc.Cutoff);
+                    room.DrawProp(pc.Mesh, pc.Tex, model, pl.Prop.Tone, pc.Cutoff);
         }
 
         // ---- the game's assets ---------------------------------------------------------------------------
@@ -225,7 +232,7 @@ namespace OlliVR
             return b;
         }
 
-        /// <summary>A copy of the mesh with its vertices moved by m (into baked-room space), optionally only the triangles kept.</summary>
+        /// <summary>A copy of the mesh with its vertices moved by m (into room space), optionally only the triangles kept.</summary>
         static Mesh Bake(Mesh src, Matrix4x4 m, System.Func<Vector3, bool> keepLocal)
         {
             var v = src.vertices; var n = src.normals; var uv = src.uv; var tris = src.triangles;

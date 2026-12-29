@@ -224,14 +224,6 @@ namespace OlliVR
             return m;
         }
 
-        /// <summary>Height of the seated zero pose above the floor, or 0 when unknown.</summary>
-        public static float SeatedHeightAboveFloor()
-        {
-            if (Headless) return 1.6f;
-            try { return System.GetSeatedZeroPoseToStandingAbsoluteTrackingPose().m7; }
-            catch { return 0f; }
-        }
-
         /// <summary>OpenGL-style off-centre projection from view-space tangents (extent / distance).</summary>
         public static Matrix4x4 Frustum(float left, float right, float bottom, float top, float n, float f)
         {

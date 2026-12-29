@@ -1,0 +1,99 @@
+{
+ "action_manifest_version": 0,
+ "app_key": "steam.app.1190170",
+ "bindings": {
+  "/actions/pad": {
+   "sources": [
+    {
+     "inputs": {
+      "position": {
+       "output": "/actions/pad/in/move_left"
+      }
+     },
+     "mode": "trackpad",
+     "path": "/user/hand/left/input/trackpad"
+    },
+    {
+     "inputs": {
+      "south": {
+       "output": "/actions/pad/in/south"
+      },
+      "east": {
+       "output": "/actions/pad/in/east"
+      },
+      "west": {
+       "output": "/actions/pad/in/west"
+      },
+      "north": {
+       "output": "/actions/pad/in/north"
+      }
+     },
+     "mode": "dpad",
+     "parameters": {
+      "sub_mode": "click"
+     },
+     "path": "/user/hand/right/input/trackpad"
+    },
+    {
+     "inputs": {
+      "pull": {
+       "output": "/actions/pad/in/trigger_left"
+      }
+     },
+     "mode": "trigger",
+     "path": "/user/hand/left/input/trigger"
+    },
+    {
+     "inputs": {
+      "pull": {
+       "output": "/actions/pad/in/trigger_right"
+      }
+     },
+     "mode": "trigger",
+     "path": "/user/hand/right/input/trigger"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/bumper_left"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/left/input/grip"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/bumper_right"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/right/input/grip"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/start"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/right/input/application_menu"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/select"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/left/input/application_menu"
+    }
+   ]
+  }
+ },
+ "controller_type": "vive_controller",
+ "description": "The VR controllers as a gamepad. The left trackpad is the left stick; press the right one at the bottom, right, left or top for A, B, X or Y.",
+ "name": "OlliVR gamepad",
+ "options": {},
+ "simulated_actions": []
+}

@@ -5,21 +5,13 @@ using UnityEngine;
 
 namespace OlliVR
 {
-    /// <summary>A room with slots for the game's own skate gear (see SkateProps).</summary>
-    internal interface IPropRoom
-    {
-        bool Ready { get; }
-        List<BakedRoom.Prop> PropSlots { get; }
-        void DrawProp(Mesh mesh, Texture tex, Matrix4x4 model, Vector4[] light, float cutoff);
-    }
-
     /// <summary>
     /// The beach shack in the look of OlliOlli World: built and baked in Blender (blender/), packed by Unity
     /// (unity/Assets/Editor/BuildToon.cs) into the ollivr_toon bundle and drawn with OlliVR/ToonRoom: flat colours,
     /// hard-edged baked shadows and ink lines that keep their width at any distance.
     /// Room space: floor at y = 0, the seated viewer at x = z = 0, the TV screen at (0, TvY, TvZ), eyes at 1.42.
     /// </summary>
-    internal sealed class ToonRoom : IPropRoom
+    internal sealed class ToonRoom
     {
         const float InkWidth = 0.0011f;     // metres of line per metre of distance (about 1.3 pixels)
         const float GlowGain = 0.9f, TvGain = 1.1f;
@@ -33,7 +25,7 @@ namespace OlliVR
         /// <summary>The controllers' parts (blender/controllers.py), by name: surface and ink.</summary>
         public readonly Dictionary<string, (Mesh Surface, Mesh Ink)> Held = new();
         public bool Ready => mat != null && parts.Count > 0;
-        public List<BakedRoom.Prop> PropSlots { get; } = new();
+        public List<SkateProps.Slot> PropSlots { get; } = new();
 
         static readonly int IdMasks = Shader.PropertyToID("_Masks"), IdFlat = Shader.PropertyToID("_Flat"), IdGamma = Shader.PropertyToID("_GammaSpace"),
             IdEye = Shader.PropertyToID("_OlliEye"), IdSun = Shader.PropertyToID("_SunDir"), IdShade = Shader.PropertyToID("_Shade"),
@@ -76,15 +68,16 @@ namespace OlliVR
                     var keys = new List<string>();
                     foreach (var k in s.GetProperty("keys").EnumerateArray()) keys.Add(k.GetString());
                     var q = s.GetProperty("rot");
-                    PropSlots.Add(new BakedRoom.Prop
+                    PropSlots.Add(new SkateProps.Slot
                     {
                         Name = s.GetProperty("name").GetString(), Kind = s.GetProperty("kind").GetString(), Keys = keys.ToArray(),
                         Pos = V(s.GetProperty("pos")), Rot = new Quaternion(q[0].GetSingle(), q[1].GetSingle(), q[2].GetSingle(), q[3].GetSingle()),
                         Size = s.GetProperty("size").GetSingle(), W = s.GetProperty("w").GetSingle(), H = s.GetProperty("h").GetSingle(),
-                        Sh = new[] { new Vector4(s.GetProperty("tone").GetSingle(), 0, 0, 0) },   // here only: 1 = in the light, 0 = in shadow
+                        Tone = s.GetProperty("tone").GetSingle(),
                     });
                 }
-                foreach (var name in ToonHands.PartNames)
+                ToonHands.Load(Get<TextAsset>("toon_ctl")?.text);
+                foreach (var name in ToonHands.MeshNames)
                 {
                     var surface = Get<Mesh>("toon_ctl_" + name); var ink = Get<Mesh>("toon_ctl_" + name + "_ink");
                     if (surface != null && ink != null) Held[name] = (surface, ink);
@@ -223,10 +216,10 @@ namespace OlliVR
         }
 
         /// <summary>One of the game's pieces, already in room space. Call after Draw. Cut-outs and pictures get no outline.</summary>
-        public void DrawProp(Mesh mesh, Texture tex, Matrix4x4 model, Vector4[] light, float cutoff)
+        public void DrawProp(Mesh mesh, Texture tex, Matrix4x4 model, float tone, float cutoff)
         {
             mat.mainTexture = tex;
-            mat.SetFloat(IdPropTone, light[0].x);
+            mat.SetFloat(IdPropTone, tone);
             mat.SetFloat(IdCutoff, cutoff);
             mat.SetPass(PassProp);
             Graphics.DrawMeshNow(mesh, model);

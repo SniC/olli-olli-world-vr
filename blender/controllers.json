@@ -1,0 +1,4577 @@
+{
+ "frame": {
+  "left": {
+   "thumbstick": {
+    "at": [
+     22.34,
+     2.73,
+     51.85
+    ],
+    "size": [
+     23.3,
+     23.7,
+     24.7
+    ],
+    "motion": {
+     "type": "joystick",
+     "joystick_path": "/input/thumbstick",
+     "center": [
+      0.021772298961877823,
+      -0.004882689565420151,
+      0.056458838284015656
+     ],
+     "rotate_xyz": [
+      -35.25240947637669,
+      -10.270844884214252,
+      -4.411360064609599
+     ],
+     "joystick_rotation_x": [
+      20,
+      -20
+     ],
+     "joystick_rotation_y": [
+      20,
+      -20
+     ],
+     "component_path": "/input/thumbstick",
+     "press_translate": [
+      0.0,
+      -0.0005,
+      0.0
+     ]
+    }
+   },
+   "dpad": {
+    "at": [
+     -4.46,
+     -1.0,
+     42.04
+    ],
+    "size": [
+     25.7,
+     20.9,
+     24.6
+    ],
+    "motion": {
+     "type": "dpad",
+     "center": [
+      -0.003449810203164816,
+      0.0009890797082334757,
+      0.040305495262145996
+     ],
+     "rotate_xyz": [
+      -35.25240947637669,
+      -10.270844884214252,
+      -4.411360064609599
+     ],
+     "joystick_rotation_x": [
+      7,
+      -7
+     ],
+     "joystick_rotation_y": [
+      7,
+      -7
+     ],
+     "press_translate": [
+      0.0,
+      -0.000927,
+      0.0
+     ],
+     "dpad_up_path": "/input/dpad_up/click",
+     "dpad_down_path": "/input/dpad_down/click",
+     "dpad_left_path": "/input/dpad_left/click",
+     "dpad_right_path": "/input/dpad_right/click"
+    }
+   },
+   "button_grip": {
+    "at": [
+     14.35,
+     -5.43,
+     85.59
+    ],
+    "size": [
+     15.1,
+     24.8,
+     20.4
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      -9.5
+     ],
+     "pivot": [
+      0.015135575085878372,
+      -0.0021647028625011444,
+      0.05657520145177841
+     ],
+     "axis": [
+      0.16541871428489685,
+      0.8062824010848999,
+      -0.5679306387901306
+     ],
+     "pressed_value_override": -11
+    }
+   },
+   "trigger": {
+    "at": [
+     6.84,
+     -37.28,
+     53.37
+    ],
+    "size": [
+     32.2,
+     29.5,
+     21.6
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -12.5
+     ],
+     "pivot": [
+      0.008507592603564262,
+      -0.025103246793150902,
+      0.043208539485931396
+     ],
+     "axis": [
+      0.986111044883728,
+      -0.12652696669101715,
+      0.10759078711271286
+     ],
+     "pressed_value_override": -14
+    }
+   },
+   "button_view": {
+    "at": [
+     12.88,
+     -8.1,
+     33.36
+    ],
+    "size": [
+     10.2,
+     5.3,
+     6.1
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/view/click",
+     "value_mapping": [
+      0.0,
+      0.00085
+     ],
+     "axis": [
+      -0.16541863977909088,
+      -0.8062825202941895,
+      0.5679306387901306
+     ]
+    }
+   },
+   "button_system": {
+    "at": [
+     5.07,
+     10.34,
+     59.77
+    ],
+    "size": [
+     9.3,
+     6.8,
+     9.1
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00085
+     ],
+     "axis": [
+      -0.16541863977909088,
+      -0.8062825202941895,
+      0.5679306387901306
+     ]
+    }
+   },
+   "bumper": {
+    "at": [
+     7.79,
+     -29.42,
+     42.21
+    ],
+    "size": [
+     35.0,
+     17.5,
+     23.2
+    ],
+    "motion": {
+     "type": "rotate",
+     "pressed_path": "/input/bumper/click",
+     "value_mapping": [
+      0.0,
+      -2.6
+     ],
+     "pivot": [
+      0.03938816115260124,
+      -0.010577183216810226,
+      0.05169607326388359
+     ],
+     "axis": [
+      -0.16541844606399536,
+      -0.8062824010848999,
+      0.5679306983947754
+     ]
+    }
+   }
+  },
+  "model_left": "frame_controller_left",
+  "right": {
+   "thumbstick": {
+    "at": [
+     -22.34,
+     2.73,
+     51.85
+    ],
+    "size": [
+     23.3,
+     23.7,
+     24.7
+    ],
+    "motion": {
+     "type": "joystick",
+     "joystick_path": "/input/thumbstick",
+     "center": [
+      -0.021772077307105064,
+      -0.004882281646132469,
+      0.056458842009305954
+     ],
+     "rotate_xyz": [
+      -35.25224555183661,
+      10.270902087048551,
+      4.411401045744618
+     ],
+     "joystick_rotation_x": [
+      20,
+      -20
+     ],
+     "joystick_rotation_y": [
+      20,
+      -20
+     ],
+     "component_path": "/input/thumbstick",
+     "press_translate": [
+      0.0,
+      -0.0005,
+      0.0
+     ]
+    }
+   },
+   "button_a": {
+    "at": [
+     4.86,
+     4.18,
+     48.87
+    ],
+    "size": [
+     10.0,
+     10.9,
+     11.3
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/a/click",
+     "value_mapping": [
+      0.0,
+      0.0014
+     ],
+     "axis": [
+      0.1654193103313446,
+      -0.8062840104103088,
+      0.5679282546043396
+     ]
+    }
+   },
+   "button_b": {
+    "at": [
+     12.66,
+     -0.49,
+     40.33
+    ],
+    "size": [
+     10.0,
+     10.6,
+     11.0
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/b/click",
+     "value_mapping": [
+      0.0,
+      0.0014
+     ],
+     "axis": [
+      0.1654193103313446,
+      -0.8062840104103088,
+      0.5679282546043396
+     ]
+    }
+   },
+   "button_x": {
+    "at": [
+     -4.71,
+     -1.57,
+     43.29
+    ],
+    "size": [
+     10.0,
+     11.1,
+     11.4
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/x/click",
+     "value_mapping": [
+      0.0,
+      0.0014
+     ],
+     "axis": [
+      0.1654193103313446,
+      -0.8062840104103088,
+      0.5679282546043396
+     ]
+    }
+   },
+   "button_y": {
+    "at": [
+     3.08,
+     -6.17,
+     34.7
+    ],
+    "size": [
+     10.0,
+     10.9,
+     11.2
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/y/click",
+     "value_mapping": [
+      0.0,
+      0.0014
+     ],
+     "axis": [
+      0.1654193103313446,
+      -0.8062840104103088,
+      0.5679282546043396
+     ]
+    }
+   },
+   "button_grip": {
+    "at": [
+     -14.35,
+     -5.43,
+     85.59
+    ],
+    "size": [
+     15.1,
+     24.8,
+     20.4
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      -9.5
+     ],
+     "pivot": [
+      -0.015135353431105614,
+      -0.002164293546229601,
+      0.05657520145177841
+     ],
+     "axis": [
+      0.16541941463947296,
+      -0.8062840104103088,
+      0.5679283142089844
+     ],
+     "pressed_value_override": -11
+    }
+   },
+   "trigger": {
+    "at": [
+     -6.84,
+     -37.28,
+     53.37
+    ],
+    "size": [
+     32.2,
+     29.5,
+     21.6
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -12.5
+     ],
+     "pivot": [
+      -0.008507383055984974,
+      -0.025102803483605385,
+      0.04320846498012543
+     ],
+     "axis": [
+      0.9810607433319092,
+      0.07568442821502686,
+      -0.17830222845077515
+     ],
+     "pressed_value_override": -14
+    }
+   },
+   "button_menu": {
+    "at": [
+     -12.88,
+     -8.1,
+     33.36
+    ],
+    "size": [
+     10.2,
+     5.3,
+     6.1
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/menu/click",
+     "value_mapping": [
+      0.0,
+      0.00085
+     ],
+     "axis": [
+      0.1654193103313446,
+      -0.8062840104103088,
+      0.5679282546043396
+     ]
+    }
+   },
+   "button_system": {
+    "at": [
+     -5.07,
+     10.34,
+     59.77
+    ],
+    "size": [
+     9.3,
+     6.8,
+     9.1
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00085
+     ],
+     "axis": [
+      0.1654193103313446,
+      -0.8062840104103088,
+      0.5679282546043396
+     ]
+    }
+   },
+   "bumper": {
+    "at": [
+     -7.79,
+     -29.42,
+     42.21
+    ],
+    "size": [
+     35.0,
+     17.5,
+     23.2
+    ],
+    "motion": {
+     "type": "rotate",
+     "pressed_path": "/input/bumper/click",
+     "value_mapping": [
+      0.0,
+      -2.6
+     ],
+     "pivot": [
+      -0.03938794136047363,
+      -0.010576765052974224,
+      0.05169608071446419
+     ],
+     "axis": [
+      -0.16541904211044312,
+      0.8062840104103088,
+      -0.5679283738136292
+     ]
+    }
+   }
+  },
+  "model_right": "frame_controller_right",
+  "grip": [
+   [
+    95,
+    2.5,
+    -3.3,
+    15.1,
+    18.9
+   ],
+   [
+    125,
+    1.8,
+    -5.0,
+    15.5,
+    19.1
+   ]
+  ],
+  "end": 153.3,
+  "plate": {
+   "normal": [
+    -0.1525,
+    0.8272,
+    -0.5408
+   ],
+   "height": -21.69
+  }
+ },
+ "quest3": {
+  "left": {
+   "trigger": {
+    "at": [
+     12.66,
+     -27.06,
+     48.01
+    ],
+    "size": [
+     31.5,
+     27.7,
+     34.2
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -15.0
+     ],
+     "pivot": [
+      -0.0031,
+      -0.0287,
+      0.040629
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "pressed_value_override": -18.0
+    }
+   },
+   "button_x": {
+    "at": [
+     6.2,
+     6.79,
+     55.36
+    ],
+    "size": [
+     10.0,
+     8.0,
+     9.7
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/x/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_y": {
+    "at": [
+     16.41,
+     -0.8,
+     44.71
+    ],
+    "size": [
+     10.0,
+     8.0,
+     9.7
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/y/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "thumbstick": {
+    "at": [
+     -5.25,
+     -3.14,
+     41.45
+    ],
+    "size": [
+     15.8,
+     17.3,
+     17.8
+    ],
+    "motion": {
+     "type": "joystick",
+     "center": [
+      0.00069,
+      -0.00769,
+      0.05279
+     ],
+     "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joystick_rotation_x": [
+      20,
+      -20
+     ],
+     "joystick_rotation_y": [
+      20,
+      -20
+     ],
+     "component_path": "/input/joystick",
+     "press_translate": [
+      0.0,
+      -0.000927,
+      0.000375
+     ]
+    }
+   },
+   "button_grip": {
+    "at": [
+     10.3,
+     -3.64,
+     87.84
+    ],
+    "size": [
+     11.9,
+     25.2,
+     21.5
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      -4.5
+     ],
+     "pivot": [
+      -0.000325,
+      -0.058975,
+      0.077072
+     ],
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   },
+   "button_enter": {
+    "at": [
+     -10.11,
+     7.64,
+     56.99
+    ],
+    "size": [
+     9.0,
+     6.1,
+     8.0
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   }
+  },
+  "model_left": "oculus_quest_plus_controller_left",
+  "right": {
+   "trigger": {
+    "at": [
+     -12.66,
+     -27.06,
+     48.01
+    ],
+    "size": [
+     31.5,
+     27.7,
+     34.2
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -15.0
+     ],
+     "pivot": [
+      0.0031,
+      -0.0287,
+      0.040629
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "pressed_value_override": -18.0
+    }
+   },
+   "button_a": {
+    "at": [
+     -6.2,
+     6.79,
+     55.36
+    ],
+    "size": [
+     10.0,
+     8.0,
+     9.7
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/a/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_b": {
+    "at": [
+     -16.41,
+     -0.8,
+     44.71
+    ],
+    "size": [
+     10.0,
+     8.0,
+     9.7
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/b/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "thumbstick": {
+    "at": [
+     5.25,
+     -3.14,
+     41.45
+    ],
+    "size": [
+     15.8,
+     17.3,
+     17.8
+    ],
+    "motion": {
+     "type": "joystick",
+     "center": [
+      0.00069,
+      -0.00769,
+      0.05279
+     ],
+     "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joystick_rotation_x": [
+      20,
+      -20
+     ],
+     "joystick_rotation_y": [
+      20,
+      -20
+     ],
+     "component_path": "/input/joystick",
+     "press_translate": [
+      0.0,
+      -0.000927,
+      0.000375
+     ]
+    }
+   },
+   "button_grip": {
+    "at": [
+     -10.3,
+     -3.64,
+     87.84
+    ],
+    "size": [
+     11.9,
+     25.2,
+     21.5
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      -4.5
+     ],
+     "pivot": [
+      0.000325,
+      -0.058975,
+      0.077072
+     ],
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "button_enter": {
+    "at": [
+     10.11,
+     7.64,
+     56.99
+    ],
+    "size": [
+     9.0,
+     6.1,
+     8.0
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   }
+  },
+  "model_right": "oculus_quest_plus_controller_right",
+  "grip": [
+   [
+    95,
+    9.8,
+    -1.9,
+    11.9,
+    20.4
+   ],
+   [
+    110,
+    7.0,
+    -2.6,
+    15.1,
+    20.4
+   ],
+   [
+    125,
+    7.3,
+    -3.0,
+    14.0,
+    19.1
+   ]
+  ],
+  "end": 146.9,
+  "plate": {
+   "normal": [
+    -0.037,
+    0.8287,
+    -0.5585
+   ],
+   "height": -25.19
+  }
+ },
+ "quest2": {
+  "left": {
+   "trigger": {
+    "at": [
+     11.46,
+     -33.47,
+     51.86
+    ],
+    "size": [
+     26.4,
+     20.8,
+     26.9
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -15.0
+     ],
+     "pivot": [
+      -0.0031,
+      -0.0287,
+      0.040629
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "pressed_value_override": -18.0
+    }
+   },
+   "button_x": {
+    "at": [
+     12.48,
+     3.65,
+     62.77
+    ],
+    "size": [
+     10.1,
+     7.5,
+     9.1
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/x/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_y": {
+    "at": [
+     20.5,
+     -4.55,
+     53.24
+    ],
+    "size": [
+     10.1,
+     7.5,
+     9.1
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/y/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "thumbstick": {
+    "at": [
+     -0.65,
+     -3.79,
+     50.08
+    ],
+    "size": [
+     17.2,
+     18.8,
+     19.4
+    ],
+    "motion": {
+     "type": "joystick",
+     "center": [
+      0.00069,
+      -0.00769,
+      0.05279
+     ],
+     "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joystick_rotation_x": [
+      20,
+      -20
+     ],
+     "joystick_rotation_y": [
+      20,
+      -20
+     ],
+     "component_path": "/input/joystick",
+     "press_translate": [
+      0.0,
+      -0.000927,
+      0.000375
+     ]
+    }
+   },
+   "button_grip": {
+    "at": [
+     11.78,
+     -9.75,
+     88.3
+    ],
+    "size": [
+     14.6,
+     26.0,
+     21.6
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      -4.5
+     ],
+     "pivot": [
+      -0.000325,
+      -0.058975,
+      0.077072
+     ],
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   },
+   "button_enter": {
+    "at": [
+     -5.04,
+     7.14,
+     64.98
+    ],
+    "size": [
+     9.1,
+     6.5,
+     8.0
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "model_left": "oculus_quest2_controller_left",
+  "right": {
+   "trigger": {
+    "at": [
+     -11.46,
+     -33.47,
+     51.86
+    ],
+    "size": [
+     26.4,
+     20.8,
+     26.9
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -15.0
+     ],
+     "pivot": [
+      0.0031,
+      -0.0287,
+      0.040629
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "pressed_value_override": -18.0
+    }
+   },
+   "button_a": {
+    "at": [
+     -12.48,
+     3.65,
+     62.77
+    ],
+    "size": [
+     10.1,
+     7.5,
+     9.1
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/a/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_b": {
+    "at": [
+     -20.5,
+     -4.55,
+     53.24
+    ],
+    "size": [
+     10.1,
+     7.5,
+     9.1
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/b/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "thumbstick": {
+    "at": [
+     0.65,
+     -3.79,
+     50.08
+    ],
+    "size": [
+     17.2,
+     18.8,
+     19.4
+    ],
+    "motion": {
+     "type": "joystick",
+     "center": [
+      0.00069,
+      -0.00769,
+      0.05279
+     ],
+     "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joystick_rotation_x": [
+      20,
+      -20
+     ],
+     "joystick_rotation_y": [
+      20,
+      -20
+     ],
+     "component_path": "/input/joystick",
+     "press_translate": [
+      0.0,
+      -0.000927,
+      0.000375
+     ]
+    }
+   },
+   "button_grip": {
+    "at": [
+     -11.78,
+     -9.75,
+     88.3
+    ],
+    "size": [
+     14.6,
+     26.0,
+     21.6
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      -4.5
+     ],
+     "pivot": [
+      0.000325,
+      -0.058975,
+      0.077072
+     ],
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "button_enter": {
+    "at": [
+     5.04,
+     7.14,
+     64.98
+    ],
+    "size": [
+     9.1,
+     6.5,
+     8.0
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      180.0,
+      -1.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "model_right": "oculus_quest2_controller_right",
+  "grip": [
+   [
+    95,
+    5.1,
+    -4.2,
+    13.4,
+    20.6
+   ],
+   [
+    110,
+    3.6,
+    -4.8,
+    15.1,
+    21.4
+   ],
+   [
+    125,
+    3.8,
+    -5.2,
+    13.8,
+    20.6
+   ]
+  ],
+  "end": 150.0,
+  "plate": {
+   "normal": [
+    -0.105,
+    0.7957,
+    -0.5965
+   ],
+   "height": -33.04
+  }
+ },
+ "questpro": {
+  "left": {
+   "trigger": {
+    "at": [
+     12.47,
+     -26.75,
+     48.04
+    ],
+    "size": [
+     31.1,
+     27.3,
+     33.5
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -15.0
+     ],
+     "pivot": [
+      -0.0031,
+      -0.0287,
+      0.040629
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "pressed_value_override": -18.0
+    }
+   },
+   "button_x": {
+    "at": [
+     5.9,
+     7.77,
+     56.46
+    ],
+    "size": [
+     10.0,
+     7.4,
+     9.8
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/x/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_y": {
+    "at": [
+     16.28,
+     1.1,
+     45.37
+    ],
+    "size": [
+     10.0,
+     7.4,
+     9.8
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/y/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "thumbstick": {
+    "at": [
+     -4.14,
+     -1.47,
+     42.97
+    ],
+    "size": [
+     15.8,
+     16.7,
+     17.6
+    ],
+    "motion": {
+     "type": "joystick",
+     "center": [
+      0.00069,
+      -0.00769,
+      0.05279
+     ],
+     "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joystick_rotation_x": [
+      20,
+      -20
+     ],
+     "joystick_rotation_y": [
+      20,
+      -20
+     ],
+     "component_path": "/input/joystick",
+     "press_translate": [
+      0.0,
+      -0.000927,
+      0.000375
+     ]
+    }
+   },
+   "button_grip": {
+    "at": [
+     10.11,
+     -5.14,
+     88.18
+    ],
+    "size": [
+     11.9,
+     25.7,
+     21.1
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      -4.5
+     ],
+     "pivot": [
+      -0.000325,
+      -0.058975,
+      0.077072
+     ],
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   },
+   "button_enter": {
+    "at": [
+     -10.44,
+     7.93,
+     58.22
+    ],
+    "size": [
+     9.0,
+     5.7,
+     8.2
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   }
+  },
+  "model_left": "oculus_quest_pro_controller_left",
+  "right": {
+   "trigger": {
+    "at": [
+     -12.47,
+     -26.75,
+     48.04
+    ],
+    "size": [
+     31.1,
+     27.3,
+     33.5
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -15.0
+     ],
+     "pivot": [
+      0.0031,
+      -0.0287,
+      0.040629
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "pressed_value_override": -18.0
+    }
+   },
+   "button_a": {
+    "at": [
+     -5.9,
+     7.77,
+     56.46
+    ],
+    "size": [
+     10.0,
+     7.4,
+     9.8
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/a/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_b": {
+    "at": [
+     -16.28,
+     1.1,
+     45.37
+    ],
+    "size": [
+     10.0,
+     7.4,
+     9.8
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/b/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "thumbstick": {
+    "at": [
+     4.14,
+     -1.47,
+     42.97
+    ],
+    "size": [
+     15.8,
+     16.7,
+     17.6
+    ],
+    "motion": {
+     "type": "joystick",
+     "center": [
+      0.00069,
+      -0.00769,
+      0.05279
+     ],
+     "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joystick_rotation_x": [
+      20,
+      -20
+     ],
+     "joystick_rotation_y": [
+      20,
+      -20
+     ],
+     "component_path": "/input/joystick",
+     "press_translate": [
+      0.0,
+      -0.000927,
+      0.000375
+     ]
+    }
+   },
+   "button_grip": {
+    "at": [
+     -10.11,
+     -5.14,
+     88.18
+    ],
+    "size": [
+     11.9,
+     25.7,
+     21.1
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      -4.5
+     ],
+     "pivot": [
+      0.000325,
+      -0.058975,
+      0.077072
+     ],
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "button_enter": {
+    "at": [
+     10.44,
+     7.93,
+     58.22
+    ],
+    "size": [
+     9.0,
+     5.7,
+     8.2
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   }
+  },
+  "model_right": "oculus_quest_pro_controller_right",
+  "grip": [
+   [
+    95,
+    9.7,
+    -1.9,
+    12.1,
+    20.5
+   ],
+   [
+    110,
+    7.1,
+    -2.5,
+    15.0,
+    20.5
+   ],
+   [
+    125,
+    7.4,
+    -2.9,
+    14.0,
+    19.4
+   ]
+  ],
+  "end": 147.8,
+  "plate": {
+   "normal": [
+    -0.0021,
+    0.857,
+    -0.5153
+   ],
+   "height": -22.56
+  }
+ },
+ "rifts": {
+  "left": {
+   "trigger": {
+    "at": [
+     -2.83,
+     -34.34,
+     49.77
+    ],
+    "size": [
+     25.7,
+     18.8,
+     25.2
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -15.0
+     ],
+     "pivot": [
+      -0.0031,
+      -0.0287,
+      0.040629
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "pressed_value_override": -18.0
+    }
+   },
+   "button_x": {
+    "at": [
+     5.14,
+     -2.92,
+     58.86
+    ],
+    "size": [
+     10.0,
+     7.7,
+     9.6
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/x/click",
+     "value_mapping": [
+      0.0,
+      0.002
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_y": {
+    "at": [
+     9.13,
+     -10.05,
+     47.2
+    ],
+    "size": [
+     10.0,
+     7.7,
+     9.6
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/y/click",
+     "value_mapping": [
+      0.0,
+      0.002
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "thumbstick": {
+    "at": [
+     -11.12,
+     -7.01,
+     45.31
+    ],
+    "size": [
+     15.0,
+     14.7,
+     16.0
+    ],
+    "motion": {
+     "type": "joystick",
+     "center": [
+      -0.011158,
+      -0.013387,
+      0.04861
+     ],
+     "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joystick_rotation_x": [
+      18,
+      -18
+     ],
+     "joystick_rotation_y": [
+      18,
+      -18
+     ],
+     "component_path": "/input/joystick",
+     "press_translate": [
+      0.0,
+      -0.000927,
+      0.000375
+     ]
+    }
+   },
+   "button_grip": {
+    "at": [
+     10.21,
+     -10.76,
+     88.08
+    ],
+    "size": [
+     11.9,
+     23.0,
+     18.7
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      10.0
+     ],
+     "pivot": [
+      0.01,
+      0.008,
+      0.075
+     ],
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    }
+   },
+   "button_enter": {
+    "at": [
+     -2.61,
+     6.42,
+     74.59
+    ],
+    "size": [
+     9.0,
+     7.2,
+     7.9
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "model_left": "oculus_rifts_controller_left",
+  "right": {
+   "trigger": {
+    "at": [
+     2.21,
+     -34.32,
+     49.77
+    ],
+    "size": [
+     25.7,
+     18.9,
+     25.2
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -15.0
+     ],
+     "pivot": [
+      0.0031,
+      -0.0287,
+      0.040629
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "pressed_value_override": -18.0
+    }
+   },
+   "button_a": {
+    "at": [
+     -5.34,
+     -2.8,
+     58.86
+    ],
+    "size": [
+     10.0,
+     7.6,
+     9.6
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/a/click",
+     "value_mapping": [
+      0.0,
+      0.002
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_b": {
+    "at": [
+     -9.46,
+     -9.86,
+     47.21
+    ],
+    "size": [
+     10.0,
+     7.6,
+     9.6
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/b/click",
+     "value_mapping": [
+      0.0,
+      0.002
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "thumbstick": {
+    "at": [
+     10.78,
+     -7.18,
+     45.31
+    ],
+    "size": [
+     15.0,
+     14.7,
+     16.0
+    ],
+    "motion": {
+     "type": "joystick",
+     "center": [
+      0.011158,
+      -0.013387,
+      0.04861
+     ],
+     "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joystick_rotation_x": [
+      18,
+      -18
+     ],
+     "joystick_rotation_y": [
+      18,
+      -18
+     ],
+     "component_path": "/input/joystick",
+     "press_translate": [
+      0.0,
+      -0.000927,
+      0.000375
+     ]
+    }
+   },
+   "button_grip": {
+    "at": [
+     -10.61,
+     -10.58,
+     88.08
+    ],
+    "size": [
+     11.7,
+     23.0,
+     18.7
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      10.0
+     ],
+     "pivot": [
+      -0.01,
+      0.008,
+      0.075
+     ],
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "button_enter": {
+    "at": [
+     2.58,
+     6.4,
+     74.59
+    ],
+    "size": [
+     9.0,
+     7.2,
+     7.9
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "model_right": "oculus_rifts_controller_right",
+  "grip": [
+   [
+    95,
+    5.0,
+    -6.5,
+    14.3,
+    20.1
+   ],
+   [
+    110,
+    3.2,
+    -6.3,
+    14.1,
+    20.4
+   ],
+   [
+    125,
+    2.8,
+    -5.9,
+    12.2,
+    18.5
+   ]
+  ],
+  "end": 141.3,
+  "plate": {
+   "normal": [
+    0.0177,
+    0.8342,
+    -0.5511
+   ],
+   "height": -35.3
+  }
+ },
+ "rift": {
+  "left": {
+   "trigger": {
+    "at": [
+     6.27,
+     -33.0,
+     48.78
+    ],
+    "size": [
+     26.0,
+     26.2,
+     25.2
+    ],
+    "motion": {
+     "type": "rotate",
+     "value_mapping": [
+      0.0,
+      -17.0
+     ],
+     "trigger_path": "/input/trigger",
+     "pivot": [
+      0.0,
+      -0.02622,
+      0.03769
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "thumbstick": {
+    "at": [
+     -1.49,
+     -7.36,
+     47.79
+    ],
+    "size": [
+     17.3,
+     20.1,
+     20.1
+    ],
+    "motion": {
+     "type": "joystick",
+     "component_path": "/input/joystick",
+     "center": [
+      -0.00149,
+      -0.01393,
+      0.05283
+     ],
+     "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joystick_rotation_x": [
+      18,
+      -18
+     ],
+     "joystick_rotation_y": [
+      18,
+      -18
+     ],
+     "press_translate": [
+      0.0,
+      -0.000317,
+      0.000386
+     ]
+    }
+   },
+   "grip": {
+    "at": [
+     7.38,
+     -8.96,
+     87.81
+    ],
+    "size": [
+     13.1,
+     24.7,
+     24.1
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      10.0
+     ],
+     "pivot": [
+      0.01,
+      0.008,
+      0.075
+     ],
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    }
+   },
+   "x_button": {
+    "at": [
+     11.07,
+     -0.05,
+     58.26
+    ],
+    "size": [
+     10.0,
+     7.7,
+     8.8
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/x/click",
+     "value_mapping": [
+      0.0,
+      0.00085
+     ],
+     "axis": [
+      0.0,
+      -0.635,
+      0.773
+     ]
+    }
+   },
+   "y_button": {
+    "at": [
+     17.32,
+     -8.65,
+     47.8
+    ],
+    "size": [
+     10.0,
+     7.7,
+     8.8
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/y/click",
+     "value_mapping": [
+      0.0,
+      0.00085
+     ],
+     "axis": [
+      0.0,
+      -0.635,
+      0.773
+     ]
+    }
+   },
+   "enter_button": {
+    "at": [
+     -3.71,
+     3.63,
+     63.33
+    ],
+    "size": [
+     9.0,
+     6.7,
+     7.8
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00085
+     ],
+     "axis": [
+      0.0,
+      -0.635,
+      0.773
+     ]
+    }
+   }
+  },
+  "model_left": "oculus_cv1_controller_left",
+  "right": {
+   "trigger": {
+    "at": [
+     -6.27,
+     -33.0,
+     48.78
+    ],
+    "size": [
+     26.0,
+     26.2,
+     25.2
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -17.0
+     ],
+     "pivot": [
+      0.0,
+      -0.02622,
+      0.03769
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "thumbstick": {
+    "at": [
+     1.49,
+     -7.36,
+     47.79
+    ],
+    "size": [
+     17.3,
+     20.1,
+     20.1
+    ],
+    "motion": {
+     "type": "joystick",
+     "component_path": "/input/joystick",
+     "center": [
+      0.00149,
+      -0.01393,
+      0.05283
+     ],
+     "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joystick_rotation_x": [
+      18,
+      -18
+     ],
+     "joystick_rotation_y": [
+      18,
+      -18
+     ],
+     "press_translate": [
+      0.0,
+      -0.000317,
+      0.000386
+     ]
+    }
+   },
+   "grip": {
+    "at": [
+     -7.38,
+     -8.96,
+     87.81
+    ],
+    "size": [
+     13.1,
+     24.7,
+     24.1
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      10.0
+     ],
+     "pivot": [
+      -0.01,
+      0.008,
+      0.075
+     ],
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "a_button": {
+    "at": [
+     -11.07,
+     -0.05,
+     58.26
+    ],
+    "size": [
+     10.0,
+     7.7,
+     8.8
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/a/click",
+     "value_mapping": [
+      0.0,
+      0.00085
+     ],
+     "axis": [
+      0.0,
+      -0.635,
+      0.773
+     ]
+    }
+   },
+   "b_button": {
+    "at": [
+     -17.32,
+     -8.65,
+     47.8
+    ],
+    "size": [
+     10.0,
+     7.7,
+     8.8
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/b/click",
+     "value_mapping": [
+      0.0,
+      0.00085
+     ],
+     "axis": [
+      0.0,
+      -0.635,
+      0.773
+     ]
+    }
+   },
+   "home_button": {
+    "at": [
+     3.71,
+     3.63,
+     63.33
+    ],
+    "size": [
+     9.0,
+     6.7,
+     7.8
+    ],
+    "motion": {}
+   }
+  },
+  "model_right": "oculus_cv1_controller_right",
+  "grip": [
+   [
+    95,
+    9.7,
+    -6.9,
+    12.0,
+    19.3
+   ],
+   [
+    110,
+    7.2,
+    -7.4,
+    14.1,
+    19.4
+   ],
+   [
+    125,
+    6.9,
+    -7.7,
+    13.1,
+    18.3
+   ]
+  ],
+  "end": 138.6,
+  "plate": {
+   "normal": [
+    -0.0003,
+    0.7729,
+    -0.6345
+   ],
+   "height": -36.81
+  }
+ },
+ "index": {
+  "left": {
+   "trigger": {
+    "at": [
+     5.37,
+     -31.43,
+     52.21
+    ],
+    "size": [
+     35.6,
+     21.3,
+     30.0
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -18.0
+     ],
+     "pivot": [
+      0.00477,
+      -0.023787,
+      0.049142
+     ],
+     "axis": [
+      0.977,
+      0.119,
+      0.179
+     ],
+     "pressed_value_override": -20.0
+    }
+   },
+   "trackpad": {
+    "at": [
+     5.07,
+     1.72,
+     51.35
+    ],
+    "size": [
+     19.2,
+     11.7,
+     26.6
+    ],
+    "motion": {
+     "type": "trackpad",
+     "component_path": "/input/trackpad"
+    }
+   },
+   "squeeze": {
+    "at": [
+     4.29,
+     -15.98,
+     116.1
+    ],
+    "size": [
+     31.6,
+     41.4,
+     83.0
+    ],
+    "motion": {
+     "type": "translate",
+     "component_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      -18.0
+     ],
+     "axis": [
+      0.977,
+      0.119,
+      0.179
+     ],
+     "pressed_value_override": -20.0
+    }
+   },
+   "thumbstick": {
+    "at": [
+     -12.48,
+     -1.77,
+     45.62
+    ],
+    "size": [
+     19.2,
+     16.8,
+     19.2
+    ],
+    "motion": {
+     "type": "joystick",
+     "joystick_path": "/input/joystick",
+     "center": [
+      -0.013748,
+      -0.010003,
+      0.048546
+     ],
+     "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joystick_rotation_x": [
+      18,
+      -18
+     ],
+     "joystick_rotation_y": [
+      18,
+      -18
+     ],
+     "component_path": "/input/thumbstick",
+     "press_translate": [
+      0.0,
+      -0.000927,
+      0.000375
+     ]
+    }
+   },
+   "sys_button": {
+    "at": [
+     9.87,
+     5.94,
+     68.87
+    ],
+    "size": [
+     6.1,
+     7.2,
+     7.6
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_b": {
+    "at": [
+     21.49,
+     0.46,
+     48.81
+    ],
+    "size": [
+     9.0,
+     8.6,
+     10.2
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/b/click",
+     "value_mapping": [
+      0.0,
+      0.002
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_a": {
+    "at": [
+     18.88,
+     5.27,
+     60.64
+    ],
+    "size": [
+     9.0,
+     8.6,
+     10.2
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/a/click",
+     "value_mapping": [
+      0.0,
+      0.002
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   }
+  },
+  "model_left": "valve_controller_knu_1_0_left",
+  "right": {
+   "trigger": {
+    "at": [
+     -5.74,
+     -30.63,
+     52.29
+    ],
+    "size": [
+     35.8,
+     23.1,
+     29.7
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -18.0
+     ],
+     "pivot": [
+      -0.00477,
+      -0.023787,
+      0.049142
+     ],
+     "axis": [
+      0.977,
+      0.119,
+      -0.179
+     ],
+     "pressed_value_override": -20.0
+    }
+   },
+   "trackpad": {
+    "at": [
+     -5.32,
+     1.64,
+     51.25
+    ],
+    "size": [
+     19.2,
+     11.7,
+     26.6
+    ],
+    "motion": {
+     "type": "trackpad",
+     "component_path": "/input/trackpad"
+    }
+   },
+   "squeeze": {
+    "at": [
+     -4.29,
+     -15.07,
+     116.1
+    ],
+    "size": [
+     31.6,
+     41.4,
+     83.0
+    ],
+    "motion": {
+     "type": "translate",
+     "component_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      -18.0
+     ],
+     "axis": [
+      -0.977,
+      0.119,
+      0.179
+     ],
+     "pressed_value_override": -20.0
+    }
+   },
+   "thumbstick": {
+    "at": [
+     12.23,
+     -1.86,
+     45.52
+    ],
+    "size": [
+     19.2,
+     16.8,
+     19.2
+    ],
+    "motion": {
+     "type": "joystick",
+     "joystick_path": "/input/joystick",
+     "center": [
+      0.013748,
+      -0.010003,
+      0.048546
+     ],
+     "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joystick_rotation_x": [
+      18,
+      -18
+     ],
+     "joystick_rotation_y": [
+      18,
+      -18
+     ],
+     "component_path": "/input/thumbstick",
+     "press_translate": [
+      0.0,
+      -0.000927,
+      0.000375
+     ]
+    }
+   },
+   "sys_button": {
+    "at": [
+     -10.16,
+     5.87,
+     68.79
+    ],
+    "size": [
+     6.1,
+     7.2,
+     7.6
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_b": {
+    "at": [
+     -21.74,
+     0.38,
+     48.71
+    ],
+    "size": [
+     9.0,
+     8.6,
+     10.2
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/b/click",
+     "value_mapping": [
+      0.0,
+      0.002
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_a": {
+    "at": [
+     -19.13,
+     5.18,
+     60.54
+    ],
+    "size": [
+     9.0,
+     8.6,
+     10.2
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/a/click",
+     "value_mapping": [
+      0.0,
+      0.002
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   }
+  },
+  "model_right": "valve_controller_knu_1_0_right",
+  "grip": [
+   [
+    80,
+    1.2,
+    -8.0,
+    18.7,
+    16.4
+   ],
+   [
+    95,
+    1.6,
+    -5.8,
+    18.0,
+    16.1
+   ],
+   [
+    125,
+    0.8,
+    -10.1,
+    15.5,
+    16.9
+   ],
+   [
+    155,
+    -1.0,
+    -19.5,
+    12.7,
+    14.9
+   ],
+   [
+    185,
+    -4.9,
+    -33.9,
+    9.8,
+    13.1
+   ]
+  ],
+  "end": 201.8,
+  "plate": {
+   "normal": [
+    -0.0092,
+    0.9231,
+    -0.3844
+   ],
+   "height": -18.42
+  }
+ },
+ "vive": {
+  "left": {
+   "trigger": {
+    "at": [
+     0.0,
+     -27.69,
+     48.3
+    ],
+    "size": [
+     19.1,
+     22.2,
+     19.1
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -17.0
+     ],
+     "pivot": [
+      0.0,
+      -0.016,
+      0.039
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "trackpad": {
+    "at": [
+     0.0,
+     0.98,
+     48.73
+    ],
+    "size": [
+     42.8,
+     12.5,
+     43.1
+    ],
+    "motion": {
+     "type": "trackpad",
+     "component_path": "/input/trackpad",
+     "center": [
+      0.0,
+      0.002,
+      0.049
+     ],
+     "rotate_xyz": [
+      6.55,
+      0.0,
+      0.0
+     ],
+     "press_rotation_x": [
+      7,
+      -7
+     ],
+     "press_rotation_y": [
+      4,
+      -4
+     ],
+     "press_translate": [
+      0.0,
+      -0.001,
+      0.0
+     ]
+    }
+   },
+   "lgrip": {
+    "at": [
+     -17.21,
+     -14.32,
+     87.14
+    ],
+    "size": [
+     10.1,
+     15.1,
+     29.6
+    ],
+    "motion": {
+     "type": "rotate",
+     "pressed_path": "/input/grip/click",
+     "value_mapping": [
+      0.0,
+      2.0
+     ],
+     "pivot": [
+      -0.019,
+      -0.006,
+      0.075
+     ],
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "rgrip": {
+    "at": [
+     17.2,
+     -14.32,
+     87.14
+    ],
+    "size": [
+     10.1,
+     15.1,
+     29.6
+    ],
+    "motion": {
+     "type": "rotate",
+     "pressed_path": "/input/grip/click",
+     "value_mapping": [
+      0.0,
+      -2.0
+     ],
+     "pivot": [
+      0.019,
+      -0.006,
+      0.075
+     ],
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "sys_button": {
+    "at": [
+     0.0,
+     2.04,
+     88.26
+    ],
+    "size": [
+     10.0,
+     4.3,
+     10.3
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    }
+   },
+   "button": {
+    "at": [
+     0.0,
+     5.48,
+     19.92
+    ],
+    "size": [
+     10.0,
+     4.5,
+     10.1
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/application_menu/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "model_left": "vr_controller_vive_1_5",
+  "right": {
+   "trigger": {
+    "at": [
+     0.0,
+     -27.69,
+     48.3
+    ],
+    "size": [
+     19.1,
+     22.2,
+     19.1
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -17.0
+     ],
+     "pivot": [
+      0.0,
+      -0.016,
+      0.039
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "trackpad": {
+    "at": [
+     0.0,
+     0.98,
+     48.73
+    ],
+    "size": [
+     42.8,
+     12.5,
+     43.1
+    ],
+    "motion": {
+     "type": "trackpad",
+     "component_path": "/input/trackpad",
+     "center": [
+      0.0,
+      0.002,
+      0.049
+     ],
+     "rotate_xyz": [
+      6.55,
+      0.0,
+      0.0
+     ],
+     "press_rotation_x": [
+      7,
+      -7
+     ],
+     "press_rotation_y": [
+      4,
+      -4
+     ],
+     "press_translate": [
+      0.0,
+      -0.001,
+      0.0
+     ]
+    }
+   },
+   "lgrip": {
+    "at": [
+     -17.21,
+     -14.32,
+     87.14
+    ],
+    "size": [
+     10.1,
+     15.1,
+     29.6
+    ],
+    "motion": {
+     "type": "rotate",
+     "pressed_path": "/input/grip/click",
+     "value_mapping": [
+      0.0,
+      2.0
+     ],
+     "pivot": [
+      -0.019,
+      -0.006,
+      0.075
+     ],
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "rgrip": {
+    "at": [
+     17.2,
+     -14.32,
+     87.14
+    ],
+    "size": [
+     10.1,
+     15.1,
+     29.6
+    ],
+    "motion": {
+     "type": "rotate",
+     "pressed_path": "/input/grip/click",
+     "value_mapping": [
+      0.0,
+      -2.0
+     ],
+     "pivot": [
+      0.019,
+      -0.006,
+      0.075
+     ],
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "sys_button": {
+    "at": [
+     0.0,
+     2.04,
+     88.26
+    ],
+    "size": [
+     10.0,
+     4.3,
+     10.3
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    }
+   },
+   "button": {
+    "at": [
+     0.0,
+     5.48,
+     19.92
+    ],
+    "size": [
+     10.0,
+     4.5,
+     10.1
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/application_menu/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "model_right": "vr_controller_vive_1_5",
+  "grip": [
+   [
+    50,
+    -0.0,
+    -9.3,
+    13.5,
+    1.3
+   ],
+   [
+    80,
+    0.0,
+    -11.6,
+    13.4,
+    15.6
+   ],
+   [
+    110,
+    0.0,
+    -12.9,
+    19.6,
+    14.4
+   ],
+   [
+    140,
+    -0.0,
+    -13.8,
+    17.9,
+    12.1
+   ],
+   [
+    165,
+    0.0,
+    -11.9,
+    14.7,
+    7.1
+   ]
+  ],
+  "end": 173.5,
+  "plate": {
+   "normal": [
+    0.002,
+    0.9996,
+    -0.0271
+   ],
+   "height": 1.98
+  }
+ },
+ "pico4": {
+  "left": {
+   "trigger": {
+    "at": [
+     -3.46,
+     -30.46,
+     51.11
+    ],
+    "size": [
+     28.9,
+     25.4,
+     29.9
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -15.0
+     ],
+     "pivot": [
+      -0.0031,
+      -0.0287,
+      0.040629
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "pressed_value_override": -18.0
+    }
+   },
+   "button_x": {
+    "at": [
+     2.37,
+     7.63,
+     59.99
+    ],
+    "size": [
+     9.7,
+     9.3,
+     11.1
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/x/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_y": {
+    "at": [
+     10.8,
+     2.54,
+     50.04
+    ],
+    "size": [
+     9.7,
+     9.6,
+     11.1
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/y/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "thumbstick": {
+    "at": [
+     -8.42,
+     5.19,
+     43.64
+    ],
+    "size": [
+     13.7,
+     12.8,
+     14.9
+    ],
+    "motion": {
+     "type": "joystick",
+     "center": [
+      -0.008255,
+      0.002182,
+      0.045776
+     ],
+     "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joystick_rotation_x": [
+      15,
+      -15
+     ],
+     "joystick_rotation_y": [
+      15,
+      -15
+     ],
+     "component_path": "/input/joystick",
+     "press_translate": [
+      0.0,
+      -0.000927,
+      0.000375
+     ]
+    }
+   },
+   "button_grip": {
+    "at": [
+     4.18,
+     -7.23,
+     87.85
+    ],
+    "size": [
+     15.8,
+     22.4,
+     19.4
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      -4.5
+     ],
+     "pivot": [
+      -0.000325,
+      -0.058975,
+      0.077072
+     ],
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   },
+   "button_enter": {
+    "at": [
+     -21.41,
+     5.92,
+     55.65
+    ],
+    "size": [
+     8.2,
+     4.6,
+     8.2
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_system": {
+    "at": [
+     -11.24,
+     8.18,
+     61.89
+    ],
+    "size": [
+     8.7,
+     4.2,
+     8.7
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   }
+  },
+  "model_left": "pico_4_controller_left",
+  "right": {
+   "trigger": {
+    "at": [
+     8.94,
+     -30.46,
+     51.11
+    ],
+    "size": [
+     28.9,
+     25.4,
+     29.9
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -15.0
+     ],
+     "pivot": [
+      0.0031,
+      -0.0287,
+      0.040629
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "pressed_value_override": -18.0
+    }
+   },
+   "button_a": {
+    "at": [
+     3.11,
+     7.63,
+     59.99
+    ],
+    "size": [
+     9.7,
+     9.3,
+     11.1
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/a/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_b": {
+    "at": [
+     -5.32,
+     2.54,
+     50.04
+    ],
+    "size": [
+     9.7,
+     9.6,
+     11.1
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/b/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "thumbstick": {
+    "at": [
+     13.91,
+     5.19,
+     43.64
+    ],
+    "size": [
+     13.7,
+     12.8,
+     14.9
+    ],
+    "motion": {
+     "type": "joystick",
+     "center": [
+      0.013857,
+      -0.002182,
+      0.045776
+     ],
+     "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joystick_rotation_x": [
+      15,
+      -15
+     ],
+     "joystick_rotation_y": [
+      15,
+      -15
+     ],
+     "component_path": "/input/joystick",
+     "press_translate": [
+      0.0,
+      -0.000927,
+      0.000375
+     ]
+    }
+   },
+   "button_grip": {
+    "at": [
+     1.3,
+     -7.23,
+     87.85
+    ],
+    "size": [
+     15.8,
+     22.4,
+     19.4
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      -4.5
+     ],
+     "pivot": [
+      0.000325,
+      -0.058975,
+      0.077072
+     ],
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "button_enter": {
+    "at": [
+     26.89,
+     5.92,
+     55.65
+    ],
+    "size": [
+     8.2,
+     4.6,
+     8.2
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_system": {
+    "at": [
+     16.72,
+     8.18,
+     61.89
+    ],
+    "size": [
+     8.7,
+     4.2,
+     8.7
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   }
+  },
+  "model_right": "pico_4_controller_right",
+  "grip": [
+   [
+    95,
+    21.2,
+    -6.0,
+    10.2,
+    18.8
+   ],
+   [
+    110,
+    13.6,
+    -6.7,
+    16.5,
+    19.6
+   ],
+   [
+    125,
+    12.8,
+    -7.0,
+    15.6,
+    18.4
+   ],
+   [
+    140,
+    11.9,
+    -6.9,
+    13.5,
+    15.2
+   ]
+  ],
+  "end": 159.3,
+  "plate": {
+   "normal": [
+    0.0099,
+    0.9175,
+    -0.3977
+   ],
+   "height": -16.17
+  }
+ },
+ "pico4ultra": {
+  "left": {
+   "trigger": {
+    "at": [
+     -9.06,
+     -34.47,
+     49.81
+    ],
+    "size": [
+     28.4,
+     21.5,
+     29.2
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -15.0
+     ],
+     "pivot": [
+      0.0,
+      -0.01,
+      0.04
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "joystick": {
+    "at": [
+     -14.29,
+     2.94,
+     41.19
+    ],
+    "size": [
+     15.7,
+     13.6,
+     16.3
+    ],
+    "motion": {
+     "type": "joystick",
+     "component_path": "/input/joystick",
+     "center": [
+      -0.014292,
+      -0.004,
+      0.042586
+     ],
+     "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joystick_rotation_x": [
+      10.0,
+      -10.0
+     ],
+     "joystick_rotation_y": [
+      10.0,
+      -10.0
+     ],
+     "press_translate": [
+      0.0,
+      -0.000927,
+      0.000375
+     ]
+    }
+   },
+   "button_x": {
+    "at": [
+     -5.39,
+     6.79,
+     60.0
+    ],
+    "size": [
+     11.1,
+     8.0,
+     11.5
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/x/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_y": {
+    "at": [
+     3.17,
+     1.59,
+     48.9
+    ],
+    "size": [
+     11.2,
+     8.4,
+     11.5
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/y/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_grip": {
+    "at": [
+     -0.0,
+     -5.89,
+     89.1
+    ],
+    "size": [
+     14.5,
+     20.5,
+     17.4
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      3
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    }
+   },
+   "sys_button": {
+    "at": [
+     -21.66,
+     6.99,
+     60.51
+    ],
+    "size": [
+     9.9,
+     6.4,
+     10.2
+    ],
+    "motion": {}
+   },
+   "button": {
+    "at": [
+     -28.09,
+     2.16,
+     49.65
+    ],
+    "size": [
+     10.1,
+     6.9,
+     10.2
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   }
+  },
+  "model_left": "pico_4_ultra_controller_left",
+  "right": {
+   "trigger": {
+    "at": [
+     9.06,
+     -34.47,
+     49.81
+    ],
+    "size": [
+     28.4,
+     21.5,
+     29.2
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -15.0
+     ],
+     "pivot": [
+      0.0,
+      -0.01,
+      0.04
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "joystick": {
+    "at": [
+     14.29,
+     2.94,
+     41.19
+    ],
+    "size": [
+     15.7,
+     13.6,
+     16.3
+    ],
+    "motion": {
+     "type": "joystick",
+     "component_path": "/input/joystick",
+     "center": [
+      0.014292,
+      -0.004,
+      0.042586
+     ],
+     "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joystick_rotation_x": [
+      10.0,
+      -10.0
+     ],
+     "joystick_rotation_y": [
+      10.0,
+      -10.0
+     ],
+     "press_translate": [
+      0.0,
+      -0.000927,
+      0.000375
+     ]
+    }
+   },
+   "button_a": {
+    "at": [
+     5.39,
+     6.79,
+     60.0
+    ],
+    "size": [
+     11.1,
+     8.0,
+     11.5
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/a/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_b": {
+    "at": [
+     -3.17,
+     1.59,
+     48.9
+    ],
+    "size": [
+     11.2,
+     8.4,
+     11.5
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/b/click",
+     "value_mapping": [
+      -0.0005,
+      0.0015
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button_grip": {
+    "at": [
+     0.0,
+     -5.89,
+     89.1
+    ],
+    "size": [
+     14.5,
+     20.5,
+     17.4
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      -3.0
+     ],
+     "pivot": [
+      0.0,
+      -0.0,
+      0.03
+     ],
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    }
+   },
+   "sys_button": {
+    "at": [
+     28.09,
+     2.16,
+     49.65
+    ],
+    "size": [
+     10.1,
+     6.9,
+     10.2
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/application_menu/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -0.927,
+      0.375
+     ]
+    }
+   },
+   "button": {
+    "at": [
+     21.66,
+     6.99,
+     60.51
+    ],
+    "size": [
+     9.9,
+     6.4,
+     10.2
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      0.00075
+     ],
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "model_right": "pico_4_ultra_controller_right",
+  "grip": [
+   [
+    95,
+    18.0,
+    -5.3,
+    14.8,
+    19.6
+   ],
+   [
+    110,
+    12.8,
+    -6.7,
+    17.0,
+    20.3
+   ],
+   [
+    125,
+    10.3,
+    -7.6,
+    16.1,
+    19.8
+   ],
+   [
+    145,
+    7.3,
+    -7.4,
+    13.5,
+    16.3
+   ]
+  ],
+  "end": 157.8,
+  "plate": {
+   "normal": [
+    0.0169,
+    0.9216,
+    -0.3877
+   ],
+   "height": -15.6
+  }
+ },
+ "focus3": {
+  "left": {
+   "trigger": {
+    "at": [
+     1.58,
+     -36.58,
+     42.94
+    ],
+    "size": [
+     27.7,
+     26.8,
+     33.5
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -14.0
+     ],
+     "pivot": [
+      0.0019,
+      -0.029,
+      0.0289
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "joystick": {
+    "at": [
+     -0.44,
+     -2.31,
+     41.86
+    ],
+    "size": [
+     19.5,
+     18.2,
+     19.6
+    ],
+    "motion": {
+     "type": "joystick",
+     "component_path": "/input/joystick",
+     "center": [
+      -0.0005084827,
+      -0.01099285,
+      0.0443548
+     ],
+     "rotate_xyz": [
+      0.1,
+      0.8,
+      -0.6
+     ],
+     "joystick_rotation_x": [
+      15,
+      -15
+     ],
+     "joystick_rotation_y": [
+      15,
+      -15
+     ],
+     "press_translate": [
+      0.0,
+      -0.001,
+      0.0
+     ]
+    }
+   },
+   "lgrip": {
+    "at": [
+     15.06,
+     -4.44,
+     86.73
+    ],
+    "size": [
+     9.6,
+     23.8,
+     19.2
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      2.0
+     ],
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    }
+   },
+   "button": {
+    "at": [
+     14.9,
+     3.55,
+     56.82
+    ],
+    "size": [
+     10.2,
+     9.5,
+     11.2
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/x/click",
+     "value_mapping": [
+      0.0,
+      -0.002
+     ],
+     "axis": [
+      -0.1,
+      0.9,
+      -0.4
+     ]
+    }
+   },
+   "buttonB": {
+    "at": [
+     22.08,
+     -2.17,
+     46.18
+    ],
+    "size": [
+     10.2,
+     9.4,
+     11.3
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/y/click",
+     "value_mapping": [
+      0.0,
+      -0.002
+     ],
+     "axis": [
+      0.0,
+      0.8,
+      -0.6
+     ]
+    }
+   },
+   "buttonC": {
+    "at": [
+     -1.77,
+     4.36,
+     57.54
+    ],
+    "size": [
+     7.1,
+     5.2,
+     7.2
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      -0.002
+     ],
+     "axis": [
+      0.1,
+      0.9,
+      -0.4
+     ]
+    }
+   }
+  },
+  "model_left": "vive_focus3_controller_left",
+  "right": {
+   "trigger": {
+    "at": [
+     -1.58,
+     -36.58,
+     42.94
+    ],
+    "size": [
+     27.7,
+     26.8,
+     33.5
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/trigger",
+     "value_mapping": [
+      0.0,
+      -14.0
+     ],
+     "pivot": [
+      -0.0017,
+      -0.029,
+      0.0287
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "joystick": {
+    "at": [
+     0.44,
+     -2.31,
+     41.86
+    ],
+    "size": [
+     19.5,
+     18.2,
+     19.6
+    ],
+    "motion": {
+     "type": "joystick",
+     "component_path": "/input/joystick",
+     "center": [
+      0.0005084827,
+      -0.01099285,
+      0.0443548
+     ],
+     "rotate_xyz": [
+      -0.1,
+      0.8,
+      -0.6
+     ],
+     "joystick_rotation_x": [
+      15,
+      -15
+     ],
+     "joystick_rotation_y": [
+      15,
+      -15
+     ],
+     "press_translate": [
+      0.0,
+      -0.001,
+      0.0
+     ]
+    }
+   },
+   "rgrip": {
+    "at": [
+     -15.06,
+     -4.44,
+     86.73
+    ],
+    "size": [
+     9.6,
+     23.8,
+     19.2
+    ],
+    "motion": {
+     "type": "rotate",
+     "trigger_path": "/input/grip",
+     "value_mapping": [
+      0.0,
+      2.0
+     ],
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "button": {
+    "at": [
+     -14.9,
+     3.55,
+     56.82
+    ],
+    "size": [
+     10.2,
+     9.5,
+     11.2
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/a/click",
+     "value_mapping": [
+      0.0,
+      -0.002
+     ],
+     "axis": [
+      0.1,
+      0.9,
+      -0.4
+     ]
+    }
+   },
+   "buttonB": {
+    "at": [
+     -22.08,
+     -2.17,
+     46.18
+    ],
+    "size": [
+     10.2,
+     9.4,
+     11.3
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/b/click",
+     "value_mapping": [
+      0.0,
+      -0.002
+     ],
+     "axis": [
+      0.0,
+      0.8,
+      -0.6
+     ]
+    }
+   },
+   "buttonC": {
+    "at": [
+     1.77,
+     4.36,
+     57.54
+    ],
+    "size": [
+     7.1,
+     5.2,
+     7.2
+    ],
+    "motion": {
+     "type": "translate",
+     "pressed_path": "/input/system/click",
+     "value_mapping": [
+      0.0,
+      -0.002
+     ],
+     "axis": [
+      0.1,
+      0.9,
+      -0.4
+     ]
+    }
+   }
+  },
+  "model_right": "vive_focus3_controller_right",
+  "grip": [
+   [
+    95,
+    1.8,
+    -6.5,
+    15.8,
+    19.2
+   ],
+   [
+    125,
+    1.2,
+    -7.3,
+    16.3,
+    20.9
+   ],
+   [
+    155,
+    1.2,
+    -4.4,
+    15.4,
+    17.4
+   ]
+  ],
+  "end": 173.6,
+  "plate": {
+   "normal": [
+    0.0023,
+    0.8844,
+    -0.4667
+   ],
+   "height": -22.28
+  }
+ }
+}

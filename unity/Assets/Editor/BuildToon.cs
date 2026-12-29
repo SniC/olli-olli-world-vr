@@ -6,7 +6,8 @@ using UnityEngine.Rendering;
 
 /// <summary>
 /// Packs the room built in Blender (blender/bake.py writes blender/out) into its own bundle, shaders/ollivr_toon:
-/// the meshes, the light masks, room.json and the ToonRoom shader. The other bundles are left alone.
+/// the meshes, the light masks, room.json, ctl.json and the ToonRoom shader. Unity must be the game's exact version (2020.3.22f1):
+/// the game rejects bundles from other versions.
 ///   Unity.exe -quit -projectPath unity -executeMethod BuildToon.Build
 /// </summary>
 public static class BuildToon
@@ -24,10 +25,12 @@ public static class BuildToon
     {
         var src = Path.GetFullPath(Path.Combine("..", "blender", "out"));
         if (!File.Exists(Path.Combine(src, "room.json"))) { Debug.LogError("OlliVR: run blender/bake.py first: no " + src + "/room.json"); return false; }
-        BuildScene.RecreateDir(Dir);
+        AssetDatabase.DeleteAsset(Dir);
+        Directory.CreateDirectory(Dir);
         foreach (var f in Directory.GetFiles(src, "*.bytes")) Import(f);
         File.Copy(Path.Combine(src, "masks.png"), Dir + "/toon_masks.png", true);
         File.Copy(Path.Combine(src, "room.json"), Dir + "/toon_room.json", true);
+        File.Copy(Path.Combine(src, "ctl.json"), Dir + "/toon_ctl.json", true);
         AssetDatabase.Refresh();
 
         var ti = (TextureImporter)AssetImporter.GetAtPath(Dir + "/toon_masks.png");

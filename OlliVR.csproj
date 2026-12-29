@@ -49,13 +49,14 @@
   </ItemGroup>
 
   <Target Name="DeployToGame" AfterTargets="Build" Condition="Exists('$(BepInExDir)') And '$(Deploy)' != 'false'">
+    <ItemGroup>
+      <InputFiles Include="$(MSBuildProjectDirectory)\input\*.json" />
+    </ItemGroup>
     <MakeDir Directories="$(PluginOutDir)" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PluginOutDir)" />
     <Copy SourceFiles="$(SteamVRDir)\bin\win64\openvr_api.dll" DestinationFolder="$(PluginOutDir)" Condition="Exists('$(SteamVRDir)\bin\win64\openvr_api.dll')" SkipUnchangedFiles="true" />
-    <Copy SourceFiles="$(MSBuildProjectDirectory)\shaders\ollivr_shaders" DestinationFolder="$(PluginOutDir)" Condition="Exists('$(MSBuildProjectDirectory)\shaders\ollivr_shaders')" SkipUnchangedFiles="true" />
-    <Copy SourceFiles="$(MSBuildProjectDirectory)\shaders\ollivr_scene" DestinationFolder="$(PluginOutDir)" Condition="Exists('$(MSBuildProjectDirectory)\shaders\ollivr_scene')" SkipUnchangedFiles="true" />
     <Copy SourceFiles="$(MSBuildProjectDirectory)\shaders\ollivr_toon" DestinationFolder="$(PluginOutDir)" Condition="Exists('$(MSBuildProjectDirectory)\shaders\ollivr_toon')" SkipUnchangedFiles="true" />
-    <Copy SourceFiles="$(MSBuildProjectDirectory)\input\actions.json;$(MSBuildProjectDirectory)\input\bindings_frame_controller.json;$(MSBuildProjectDirectory)\input\bindings_knuckles.json;$(MSBuildProjectDirectory)\input\bindings_oculus_touch.json" DestinationFolder="$(PluginOutDir)\input" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(InputFiles)" DestinationFolder="$(PluginOutDir)\input" SkipUnchangedFiles="true" />
     <Message Importance="high" Text="OlliVR deployed to $(PluginOutDir)" />
   </Target>
 

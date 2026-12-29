@@ -8,31 +8,49 @@
      "inputs": {
       "position": {
        "output": "/actions/pad/in/move_left"
-      },
-      "click": {
-       "output": "/actions/pad/in/stick_left"
       }
      },
      "mode": "joystick",
      "parameters": {
       "deadzone_pct": "5"
      },
-     "path": "/user/hand/left/input/thumbstick"
+     "path": "/user/hand/left/input/joystick"
     },
     {
      "inputs": {
       "position": {
        "output": "/actions/pad/in/move_right"
-      },
-      "click": {
-       "output": "/actions/pad/in/stick_right"
       }
      },
      "mode": "joystick",
      "parameters": {
       "deadzone_pct": "5"
      },
-     "path": "/user/hand/right/input/thumbstick"
+     "path": "/user/hand/right/input/joystick"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/stick_left"
+      },
+      "long": {
+       "output": "/actions/pad/in/start"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/left/input/joystick"
+    },
+    {
+     "inputs": {
+      "click": {
+       "output": "/actions/pad/in/stick_right"
+      },
+      "long": {
+       "output": "/actions/pad/in/select"
+      }
+     },
+     "mode": "button",
+     "path": "/user/hand/right/input/joystick"
     },
     {
      "inputs": {
@@ -105,21 +123,12 @@
      },
      "mode": "button",
      "path": "/user/hand/right/input/grip"
-    },
-    {
-     "inputs": {
-      "click": {
-       "output": "/actions/pad/in/start"
-      }
-     },
-     "mode": "button",
-     "path": "/user/hand/left/input/application_menu"
     }
    ]
   }
  },
  "controller_type": "oculus_touch",
- "description": "The VR controllers as a gamepad.",
+ "description": "The VR controllers as a gamepad. Hold the left stick in for start (pause), the right stick for select.",
  "name": "OlliVR gamepad",
  "options": {},
  "simulated_actions": []

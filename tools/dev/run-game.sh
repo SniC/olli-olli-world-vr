@@ -16,13 +16,13 @@ fi
 start=$(date +%s)
 cmd //c start "steam://rungameid/$STEAM_APP_ID"
 sleep 5
-# The room is ready once its lighting has been baked (about 20-60 s after launch).
-until [ "$(stat -c %Y "$LOG" 2>/dev/null || echo 0)" -gt "$start" ] && grep -q "Lodge lighting baked" "$LOG"; do
+# The room is up once the game's props are in it (about 20-60 s after launch).
+until [ "$(stat -c %Y "$LOG" 2>/dev/null || echo 0)" -gt "$start" ] && grep -q "Skate props: [0-9]* of" "$LOG"; do
     sleep 2
     if [ $(( $(date +%s) - start )) -gt 240 ]; then
         echo "TIMEOUT waiting for the room; last log lines:"; tail -15 "$LOG"; exit 1
     fi
 done
-grep -E "Headless preview|OpenVR init failed|Baked room loaded|Skate props|Exception" "$LOG" | cut -c1-200 | head -8
-sleep 6   # let the baked room and the game's props finish loading
+grep -E "Headless preview|OpenVR init failed|Toon room loaded|Skate props|Exception" "$LOG" | cut -c1-200 | head -8
+sleep 3
 echo "READY"

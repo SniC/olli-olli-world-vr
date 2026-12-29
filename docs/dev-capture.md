@@ -1,7 +1,7 @@
 # Running and screenshotting the VR room without a headset
 
 Instructions for a coding agent (or a person) working on OlliVR: how to build the mod, start the game with
-no headset on or connected, take screenshots of the VR room, switch debug views, and rebuild the baked room.
+no headset on or connected, take screenshots of the VR room, and rebuild the room.
 Everything runs from a shell; the scripts are in `tools/dev/` and expect Git Bash on Windows.
 
 ## How it works
@@ -17,7 +17,7 @@ Everything runs from a shell; the scripts are in `tools/dev/` and expect Git Bas
 - **Capture trigger.** About once a second the mod checks for `BepInEx\OlliVR_capture.trigger`. When the
   file exists, the mod deletes it and writes PNGs to the `BepInEx` folder over the next few frames.
 - **Live config.** The mod reloads its config file whenever it changes (log line `Config reloaded from disk.`),
-  so debug views can be switched while the game runs.
+  so settings can be tried while the game runs.
 
 ## One-time setup
 
@@ -25,7 +25,6 @@ Everything runs from a shell; the scripts are in `tools/dev/` and expect Git Bas
    this repo deploys it). Default game folder: `D:\SteamLibrary\steamapps\common\OlliOlli World`.
 2. In `<game>\BepInEx\config\olliolliworld.vr.cfg`:
    - `HeadlessPreview = true` (section `[General]`)
-   - `SceneRoom = true` to see the baked (Unity) room, or `false` for the procedural log cabin
 3. Steam running and logged in: the scripts start the game through `steam://rungameid/1190170`.
 4. If your paths differ, set `GAME_DIR`, `UNITY_EXE` (and optionally `REPO`) in the environment; defaults are
    in `tools/dev/env.sh`.
@@ -34,13 +33,10 @@ Everything runs from a shell; the scripts are in `tools/dev/` and expect Git Bas
 
 ```bash
 tools/dev/run-game.sh            # kills the game, builds and deploys the mod, starts the game, waits for "READY"
-tools/dev/capture.sh             # normal view -> captures/0/
-tools/dev/capture.sh 2           # lightmap view -> captures/2/   (see debug views below)
-tools/dev/capture.sh 0           # back to the normal view (the setting stays in the config otherwise)
+tools/dev/capture.sh             # -> captures/
 ```
 
-- `run-game.sh` takes 30-90 s. It finishes when the log shows `Lodge lighting baked`, plus a few seconds for the
-  baked room and the game's props to load. `--no-build` restarts the game without building.
+- `run-game.sh` takes 30-90 s. It finishes when the log shows that the game's props are in the room. `--no-build` restarts the game without building.
 - The game must be closed when building: the build copies `OlliVR.dll` into the game folder and fails with
   "file is locked" while the game runs. `run-game.sh` closes it first.
 - Close the game when you are done: `taskkill //IM "OlliOlli World.exe" //F`.
@@ -52,40 +48,28 @@ tools/dev/capture.sh 0           # back to the normal view (the setting stays in
 |---|---|
 | `OlliVR_capture_RoomAhead.png` | from the seat, towards the TV |
 | `OlliVR_capture_RoomLeft.png`, `...Right.png`, `...Behind.png`, `...Down.png` | from the seat, other directions |
-| `OlliVR_capture_RoomLamp.png`, `...RoomWindow.png` | close-ups of the floor lamp and the window |
-| `OlliVR_capture_Prop*.png` | baked room only: close-ups of the skate props (`Decks`, `Door`, `Shelf`, `Crate`, `Snowboard`, `Table`, `Books`) |
+| `OlliVR_capture_Prop*.png` | close-ups of props and corners (`Decks`, `Door`, `Ramp`, `Helmet`, `Floor`, `Table`, `Locker`, `Posters`, `Hatch`) |
 | `OlliVR_capture_Room.png` | the left eye's room texture |
 | `OlliVR_capture_Stereo.png`, `...UI.png` | the game's screen image (stereo pair) and its UI layer |
 
 The close-up targets are in `Ambience.CaptureViews` (`src/Ambience.cs`). Add an entry there to get a new close-up.
 
-### Debug views (baked room)
-
-`SceneDebug` in the config, or the first argument of `capture.sh`:
-
-| Value | View |
-|---|---|
-| 0 | normal |
-| 1 | albedo: textures and colours only, no lighting (is a model or texture wrong?) |
-| 2 | lighting only: baked lightmap plus the live TV and fire light (where does light come from?) |
-| 3 | reflections only |
-
-Other useful live settings: `SceneExposure` (brightness), `ScreenHeightOffset`, `ScreenDistance` and `SeatLower` (where you sit).
+Useful live settings: `AmbientGlow`, `ScreenHeightOffset`, `ScreenDistance` and `ControllerModel`.
 
 ### Checking the log
 
 `<game>\BepInEx\LogOutput.log`. Useful lines:
 
-- `Baked room loaded: N parts, ...`: the scene bundle loaded.
+- `Toon room loaded: N parts, ...`: the room and the controllers loaded.
+- `Controllers in the room: left is ..., shown as ...`: which model your controller got.
 - `Skate props: N of M placed`: the game's own skate gear loaded.
 - `Ambience CPU: x ms/frame`: logged every 10 s, the room's CPU cost.
 - `Exception`: errors.
 
 
-## The beach shack (default room, built in Blender)
+## The beach shack (built in Blender)
 
-`ToonRoom = true` (section `[Environment]`, the default) draws the skater's beach shack in the look of the game; it
-takes priority over `SceneRoom`. Everything is generated by scripts:
+The room is a skater's beach shack in the look of the game. Everything is generated by scripts:
 
 - `blender/room.py` is the design: palette, geometry, the view outside, and the slots for the game's own gear.
   `blender/toonkit.py` holds the shapes and the ink lines, `blender/bake.py` the light bake, export and seat renders.
@@ -94,38 +78,32 @@ takes priority over `SceneRoom`. Everything is generated by scripts:
   in `blender/renders/`). Set `BLENDER_EXE` if Blender lives elsewhere.
 - `unity/Assets/Shaders/ToonRoom.shader` draws flat colours in three hard tones (shade, base, sunlit) from the baked
   masks, plus the TV's live light; `src/ToonRoom.cs` loads and draws it, `src/SkateProps.cs` fills the slots.
-- `blender/controllers.py` models the two VR controllers (about 10 s, renders in `blender/renders/ctl_*.png`), laid out like the
-  Steam Frame's: each moving part is its own mesh, moved in `src/ToonHands.cs` by what SteamVR reports for the real part.
-  SteamVR draws the TV picture over the room, so `ToonHands.CutOut` clears its alpha where a controller is in front.
-  Pressed buttons must stay visible: `controllers.py` presses every part and warns when one sinks in (`renders/ctl_pressed_*.png`).
-  Check them with a simulated headset; they stay hidden while SteamVR's own menu is open. Off: `ShowControllers = false`.
+- `blender/controllers.py` models the VR controllers (about 40 s, renders in `blender/renders/ctl_*.png`; with names, such as
+  `-- quest3 index`, only those). Positions come from `blender/controllers.json`, which `blender/measure_controllers.py` measures
+  from the controllers SteamVR knows on this PC (numbers only; the shapes are our own). To add one: measure it, add a line to `SPECS`.
+  Each moving part is its own mesh. `ctl.json` in the bundle tells `src/ToonHands.cs` which model belongs to which controller and how
+  its parts follow SteamVR. Pressed buttons must stay visible: `controllers.py` presses every part and warns when one sinks in.
+  After a change: `controllers.py`, then `bake-toon.sh --unity-only`.
+- SteamVR draws the TV picture over the room, so `ToonHands.CutOut` clears its alpha where a controller is in front.
+  Check the controllers with a simulated headset; they stay hidden while SteamVR's own menu is open. `ControllerModel = quest3` (or
+  another name) shows that model whatever you hold.
+- `input/` holds the button layout for each controller type (SteamVR Input). New files are deployed by the build; list them in `actions.json`.
 - `blender/ollivr_room.blend` is output, for looking around: edits there are overwritten by the next bake.
 
 Seat captures are only right when the head pose is: if SteamVR runs with an untracked headset, the head sits on the
 floor. Close SteamVR's headset connection for the headless preview, or use a simulated headset.
 
-## Rebuilding the baked room (Unity)
+## Unity
 
-Needed after changing `unity/Assets/Editor/BuildLodge*.cs`, the SceneLit shader, or the procedural room's
-geometry or lights (`src/Cozy*.cs`).
+Unity only packs the bundle (`tools/dev/bake-toon.sh`).
 
-```bash
-tools/dev/bake-lodge.sh          # exports the room from the game, bakes it in Unity (~3 min), builds the bundles
-tools/dev/bake-lodge.sh --no-export   # only Unity: when the room's geometry and lights did not change
-tools/dev/run-game.sh            # deploys the new bundles and starts the game
-tools/dev/capture.sh
-```
-
-- **Export.** The mod writes the procedural room to `BepInEx\OlliVR_export` when it finds
-  `BepInEx\OlliVR_export.trigger` at start-up. The script copies that folder to `unity/Import/OlliVR_export`.
 - **Unity version and licence.** Unity must be 2020.3.22f1, the game's exact version; bundles from other
   versions do not load.
   - Unity runs windowed with `-quit -executeMethod`. `-batchmode` is refused by the licence on this machine.
   - If Unity complains about the licence, copy Unity Hub's licence file
     `%LOCALAPPDATA%\Packages\UnityTechnologies.UnityHub_2vrhnee42bhxm\LocalCache\Local\Unity\licenses\UnityEntitlementLicense.xml`
     to `%LOCALAPPDATA%\Unity\licenses\`.
-- **Models and textures** come from Poly Haven (CC0) and are not committed: run `pwsh unity/fetch-polyhaven.ps1` once.
-- **The log** is `unity/build.log`. Look for `error CS`, `bake done` and `lodge exported`.
+- **The log** is `unity/build.log`. Look for `error CS` and `built`.
 
 ## Pitfalls
 
@@ -135,5 +113,4 @@ tools/dev/capture.sh
   breaks the build. Write source files with a file-writing tool instead.
 - **Stale screenshots.** `capture.sh` deletes the old PNGs first. If it reports that the trigger was not picked
   up, the room is not up yet, or the game crashed: check the log.
-- **Debug view left on.** `SceneDebug` stays in the config. Set it back to 0 (`capture.sh 0`) before using the headset.
 - **The headset needs a restart.** Once the mod has gone headless, connecting the headset needs a game restart.

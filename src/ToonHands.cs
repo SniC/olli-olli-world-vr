@@ -1,47 +1,95 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json;
 using UnityEngine;
 using Valve.VR;
 
 namespace OlliVR
 {
     /// <summary>
-    /// Your Steam Frame controllers in the beach shack: cartoon models of our own (blender/controllers.py) that follow the
-    /// real ones. SteamVR reports where each part of the real controller is (sticks, buttons, triggers), whatever the
-    /// buttons are bound to; our parts are laid out the same way, so they take over those movements directly.
+    /// Your VR controllers in the beach shack: cartoon models of our own (blender/controllers.py) that follow the real ones.
+    /// SteamVR reports where each part of the real controller is (sticks, buttons, triggers), whatever the buttons are
+    /// bound to; our parts are laid out the same way, so they take over those movements. Which model belongs to which
+    /// controller, and how its parts move, comes with the models (ctl.json in the bundle).
     /// </summary>
     internal sealed class ToonHands
     {
-        static readonly string[] Shared = { "body", "thumbstick", "button_system", "button_grip", "trigger", "bumper" };
-        static readonly string[][] Parts =
-        {
-            Concat(Shared, "dpad", "button_view"),
-            Concat(Shared, "button_menu", "button_a", "button_b", "button_x", "button_y"),
-        };
         static readonly string[] Sides = { "left", "right" };
         static readonly ETrackedControllerRole[] Roles = { ETrackedControllerRole.LeftHand, ETrackedControllerRole.RightHand };
 
-        static string[] Concat(string[] a, params string[] b)
+        /// <summary>One part of a controller, named as SteamVR names it, and how it moves.</summary>
+        sealed class Part
         {
-            var r = new string[a.Length + b.Length];
-            a.CopyTo(r, 0); b.CopyTo(r, a.Length);
-            return r;
+            public string Name, Mesh;
+            /// <summary>Follow: the real movement times this. A real button travels about a millimetre, which is hard to see.</summary>
+            public float Follow;
+            /// <summary>Or a press of our own, for as far as the real one is pressed: from its rest position by Full metres, or by Angle degrees.</summary>
+            public Vector3 Rest, Move;
+            public float Full, Angle;
+        }
+
+        sealed class Model
+        {
+            public string Name;
+            /// <summary>What the SteamVR render models of these controllers have in their names.</summary>
+            public string[] Matches;
+            /// <summary>SteamVR's render model for each hand, to ask where the parts are.</summary>
+            public string[] Render;
+            public Part[][] Parts;
+        }
+        static readonly List<Model> models = new();
+
+        /// <summary>Reads which models there are. The gaps under the buttons are made for the movements in here.</summary>
+        public static void Load(string json)
+        {
+            models.Clear();
+            if (string.IsNullOrEmpty(json)) { Plugin.L.LogWarning("Controllers in the room: ctl.json missing from the bundle."); return; }
+            using var doc = JsonDocument.Parse(json);
+            static Vector3 V(JsonElement e) => new(e[0].GetSingle(), e[1].GetSingle(), e[2].GetSingle());
+            static string[] Strings(JsonElement e)
+            {
+                var r = new string[e.GetArrayLength()];
+                for (int i = 0; i < r.Length; i++) r[i] = e[i].GetString();
+                return r;
+            }
+            foreach (var c in doc.RootElement.GetProperty("controllers").EnumerateArray())
+            {
+                var m = new Model { Name = c.GetProperty("name").GetString(), Matches = Strings(c.GetProperty("models")), Render = Strings(c.GetProperty("render")), Parts = new Part[2][] };
+                for (int h = 0; h < 2; h++)
+                {
+                    var prefix = m.Name + "_" + Sides[h] + "_";
+                    var list = new List<Part> { new() { Mesh = prefix + "body" } };
+                    foreach (var p in c.GetProperty(Sides[h]).EnumerateArray())
+                    {
+                        var part = new Part { Name = p.GetProperty("name").GetString() };
+                        part.Mesh = prefix + part.Name;
+                        if (p.TryGetProperty("follow", out var f)) part.Follow = f.GetSingle();
+                        if (p.TryGetProperty("rest", out var r)) part.Rest = V(r);
+                        if (p.TryGetProperty("full", out var u)) part.Full = u.GetSingle();
+                        if (p.TryGetProperty("angle", out var a)) part.Angle = a.GetSingle();
+                        if (p.TryGetProperty("move", out var v)) part.Move = V(v);
+                        list.Add(part);
+                    }
+                    m.Parts[h] = list.ToArray();
+                }
+                models.Add(m);
+            }
         }
 
         /// <summary>Mesh names in the toon bundle, without their prefix.</summary>
-        public static IEnumerable<string> PartNames
+        public static IEnumerable<string> MeshNames
         {
-            get { for (int h = 0; h < 2; h++) foreach (var p in Parts[h]) yield return Sides[h] + "_" + p; }
+            get { foreach (var m in models) foreach (var side in m.Parts) foreach (var p in side) yield return p.Mesh; }
         }
 
         sealed class Hand
         {
-            public bool Visible, Known;
+            public bool Visible;
             public uint Index = OpenVR.k_unTrackedDeviceIndexInvalid;
-            public string Model;
+            public string Wanted, Render;
             public ulong Source;
-            public string[] Names;
+            public Part[] Parts;
             public Matrix4x4[] World;
         }
         readonly Hand[] hands = { new(), new() };
@@ -70,57 +118,52 @@ namespace OlliVR
         {
             uint index = VRSession.System.GetTrackedDeviceIndexForControllerRole(Roles[side]);
             if (!VRSession.GetPredictedPose(index, out var pos, out var rot)) return;
-            if (index != h.Index) Identify(h, side, index);
-            if (!h.Known) return;
+            var wanted = Plugin.Cfg.ControllerModel.Value;
+            if (index != h.Index || wanted != h.Wanted) Identify(h, side, index, wanted);
+            if (h.Parts == null) return;
             var device = Matrix4x4.TRS(pos, rot, Vector3.one);
             var mode = new RenderModel_ControllerMode_State_t();
-            for (int i = 0; i < h.Names.Length; i++)
+            for (int i = 0; i < h.Parts.Length; i++)
             {
                 h.World[i] = device;
-                if (i == 0) continue;   // the body
-                var name = Parts[side][i];
+                var part = h.Parts[i];
+                if (part.Follow == 0f && part.Full == 0f && part.Angle == 0f) continue;   // the body, and what does not move
                 var c = new RenderModel_ComponentState_t();
-                if (!OpenVR.RenderModels.GetComponentStateForDevicePath(h.Model, name, h.Source, ref mode, ref c)) continue;
+                if (!OpenVR.RenderModels.GetComponentStateForDevicePath(h.Render, part.Name, h.Source, ref mode, ref c)) continue;
                 VRSession.ToUnity(c.mTrackingToComponentRenderModel, out var p, out var q);
-                float k = Gain(name);
-                h.World[i] = device * Matrix4x4.TRS(p * k, Quaternion.SlerpUnclamped(Quaternion.identity, q, k), Vector3.one);
+                if (part.Follow > 0f)
+                    h.World[i] = device * Matrix4x4.TRS(p * part.Follow, Quaternion.SlerpUnclamped(Quaternion.identity, q, part.Follow), Vector3.one);
+                else
+                {
+                    float pressed = part.Full > 0f ? (p - part.Rest).magnitude / part.Full : Quaternion.Angle(Quaternion.identity, q) / part.Angle;
+                    h.World[i] = device * Matrix4x4.Translate(part.Move * Mathf.Clamp01(pressed));
+                }
             }
             h.Visible = true;
         }
 
-        /// <summary>
-        /// How much of the real movement a part shows. A real button travels about a millimetre, which is hard to see; the
-        /// grip button would vanish into the grip. The gaps under our buttons are made for exactly these numbers, so a
-        /// pressed button stays visible: change them together with gain() in blender/controllers.py, which checks it.
-        /// </summary>
-        static float Gain(string name)
+        static void Identify(Hand h, int side, uint index, string wanted)
         {
-            switch (name)
-            {
-                case "button_grip": return 0.3f;
-                case "button_a": case "button_b": case "button_x": case "button_y": return 1.5f;
-                case "button_view": case "button_menu": case "button_system": return 2f;
-                default: return 1f;
-            }
-        }
-
-        static void Identify(Hand h, int side, uint index)
-        {
-            h.Index = index;
+            h.Index = index; h.Wanted = wanted;
             var err = ETrackedPropertyError.TrackedProp_Success;
             var sb = new StringBuilder(256);
             VRSession.System.GetStringTrackedDeviceProperty(index, ETrackedDeviceProperty.Prop_RenderModelName_String, sb, 256, ref err);
-            h.Model = sb.ToString();
-            // The models are laid out for the Steam Frame; on another controller nothing would be where your fingers are.
-            h.Known = h.Model.Contains("frame_controller");
-            OpenVR.Input.GetInputSourceHandle(side == 0 ? "/user/hand/left" : "/user/hand/right", ref h.Source);
-            if (h.Names == null)
+            // Drivers of their own name them "{driver}/rendermodels/name" or "{driver}name".
+            var held = sb.ToString();
+            Model model = null; int best = 0;
+            foreach (var m in models)
             {
-                h.Names = new string[Parts[side].Length];
-                for (int i = 0; i < h.Names.Length; i++) h.Names[i] = Sides[side] + "_" + Parts[side][i];
-                h.World = new Matrix4x4[h.Names.Length];
+                if (string.Equals(m.Name, wanted?.Trim(), StringComparison.OrdinalIgnoreCase)) { model = m; best = int.MaxValue; break; }
+                // The longest match: "pico_4_ultra_controller" also has "pico".
+                foreach (var s in m.Matches)
+                    if (s.Length > best && held.IndexOf(s, StringComparison.OrdinalIgnoreCase) >= 0) { model = m; best = s.Length; }
             }
-            Plugin.L.LogInfo($"Controllers in the room: {Sides[side]} is '{h.Model}'{(h.Known ? "" : " (no model for it: not shown)")}.");
+            // Another controller's model would not have its buttons where your fingers are: then none.
+            h.Parts = model?.Parts[side];
+            h.World = h.Parts == null ? null : new Matrix4x4[h.Parts.Length];
+            h.Render = best == int.MaxValue ? model.Render[side] : held;
+            OpenVR.Input.GetInputSourceHandle(side == 0 ? "/user/hand/left" : "/user/hand/right", ref h.Source);
+            Plugin.L.LogInfo($"Controllers in the room: {Sides[side]} is '{held}', shown as {model?.Name ?? "nothing (no model for it)"}.");
         }
 
         /// <summary>Draws the controllers; GL.modelview must hold the view.</summary>
@@ -128,8 +171,8 @@ namespace OlliVR
         {
             foreach (var h in hands)
                 if (h.Visible)
-                    for (int i = 0; i < h.Names.Length; i++)
-                        if (room.Held.TryGetValue(h.Names[i], out var part)) room.DrawHeld(part, view, h.World[i], roomRot);
+                    for (int i = 0; i < h.Parts.Length; i++)
+                        if (room.Held.TryGetValue(h.Parts[i].Mesh, out var part)) room.DrawHeld(part, view, h.World[i], roomRot);
         }
 
         /// <summary>
@@ -160,8 +203,8 @@ namespace OlliVR
                 GL.modelview = view;
                 foreach (var h in hands)
                     if (h.Visible)
-                        for (int i = 0; i < h.Names.Length; i++)
-                            if (room.Held.TryGetValue(h.Names[i], out var part)) room.CutHeld(part, view, h.World[i]);
+                        for (int i = 0; i < h.Parts.Length; i++)
+                            if (room.Held.TryGetValue(h.Parts[i].Mesh, out var part)) room.CutHeld(part, view, h.World[i]);
             }
             GL.PopMatrix();
             RenderTexture.active = prev;
